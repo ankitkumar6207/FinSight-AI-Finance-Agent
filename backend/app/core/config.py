@@ -1,0 +1,14 @@
+from pydantic_settings import BaseSettings
+
+
+class Settings(BaseSettings):
+    postgres_user: str
+    postgres_password: str
+    postgres_db: str
+    postgres_host: str = "127.0.0.1"
+    postgres_port: int = 5433
+
+    model_config = {"env_file": "../.env", "extra": "ignore"}
+
+
+settings = Settings()
