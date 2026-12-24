@@ -1,8 +1,10 @@
 from fastapi import APIRouter, Depends, HTTPException
+from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy.orm import Session
 
-from app.auth.schemas import UserCreate, UserResponse
-from app.core.security import hash_password
+from app.auth.dependencies import get_current_user
+from app.auth.schemas import TokenResponse, UserCreate, UserResponse
+from app.core.security import create_token, hash_password, verify_password
 from app.db.models import User
 from app.db.session import get_db
 
@@ -26,4 +28,22 @@ def register(data: UserCreate, db: Session = Depends(get_db)):
     db.commit()
     db.refresh(user)
 
+    return user
+
+@router.post("/login", response_model=TokenResponse)
+def login(form: OAuth2PasswordRequestForm = Depends(), db: Session = Depends(get_db)):
+    error = HTTPException(status_code=401, detail="Wrong email or password")
+
+    user = db.query(User).filter(User.email == form.username.lower()).first()
+    if user is None or user.hashed_password is None:
+        raise error
+
+    if not verify_password(form.password, user.hashed_password):
+        raise error
+
+    return {"access_token": create_token(user.id)}
+
+
+@router.get("/me", response_model=UserResponse)
+def get_profile(user: User = Depends(get_current_user)):
     return user
