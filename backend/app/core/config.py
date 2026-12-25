@@ -9,6 +9,7 @@ class Settings(BaseSettings):
     postgres_port: int = 5433
     jwt_secret_key: str
     token_expire_minutes: int = 60
+    google_client_id: str
 
     model_config = {"env_file": "../.env", "extra": "ignore"}
 

@@ -14,6 +14,10 @@ async function sendRequest(url: string, options: RequestInit) {
 
   const data = await response.json()
 
+  if (response.status === 401) {
+    localStorage.removeItem('token')
+  }
+
   if (response.status === 422) {
     throw new Error('Please check the details you entered')
   }
@@ -36,6 +40,22 @@ export async function loginUser(email: string, password: string) {
   const data = await sendRequest('/api/auth/login', {
     method: 'POST',
     body: new URLSearchParams({ username: email, password }),
+  })
+  localStorage.setItem('token', data.access_token)
+}
+
+export function getProfile() {
+  const token = localStorage.getItem('token')
+  return sendRequest('/api/auth/me', {
+    headers: { Authorization: `Bearer ${token}` },
+  })
+}
+
+export async function loginWithGoogle(credential: string) {
+  const data = await sendRequest('/api/auth/google', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ credential }),
   })
   localStorage.setItem('token', data.access_token)
 }

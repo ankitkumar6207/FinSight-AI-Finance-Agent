@@ -10,3 +10,5 @@ PyJWT==2.15.1
 python-multipart==0.0.37
 pytest==9.2.0
 httpx==0.29.0
+google-auth==2.63.7
+requests==2.34.2

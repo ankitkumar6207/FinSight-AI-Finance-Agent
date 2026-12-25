@@ -1,6 +1,7 @@
 import { useState } from 'react'
+import { GoogleLogin } from '@react-oauth/google'
 import { Link, useNavigate } from 'react-router'
-import { loginUser } from '../api'
+import { loginUser, loginWithGoogle } from '../api'
 
 function Login() {
   const [email, setEmail] = useState('')
@@ -14,6 +15,17 @@ function Login() {
 
     try {
       await loginUser(email, password)
+      navigate('/dashboard')
+    } catch (err) {
+      setError((err as Error).message)
+    }
+  }
+
+   async function handleGoogleLogin(credential = '') {
+    setError('')
+
+    try {
+      await loginWithGoogle(credential)
       navigate('/dashboard')
     } catch (err) {
       setError((err as Error).message)
@@ -50,6 +62,13 @@ function Login() {
         <button className="mt-6 w-full rounded-lg bg-blue-700 py-2 font-semibold text-white hover:bg-blue-800">
           Log in
         </button>
+        <p className="my-4 text-center text-slate-600">or</p>
+        <GoogleLogin
+          text="continue_with"
+          width="320"
+          onSuccess={(response) => handleGoogleLogin(response.credential)}
+          onError={() => setError('Google login failed. Try again.')}
+        />
 
         <p className="mt-4 text-center text-slate-600">
           New here? <Link to="/register" className="text-blue-700 underline">Create an account</Link>
