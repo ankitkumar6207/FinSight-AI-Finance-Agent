@@ -1,22 +1,18 @@
-import { useEffect, useState } from 'react'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
+import Dashboard from './pages/Dashboard'
+import Login from './pages/Login'
+import Register from './pages/Register'
 
 function App() {
-  const [status, setStatus] = useState('Checking...')
-
-  useEffect(() => {
-    fetch('/api/health')
-      .then((response) => {
-        setStatus(response.ok ? 'Connected' : 'Not connected')
-      })
-      .catch(() => setStatus('Not connected'))
-  }, [])
-
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-slate-900 text-white">
-      <h1 className="text-5xl font-bold">FinSight</h1>
-      <p className="mt-4 text-slate-300">Understand where your money goes</p>
-      <p className="mt-8 rounded-lg bg-slate-800 px-4 py-2">Backend: {status}</p>
-    </div>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/register" element={<Register />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="*" element={<Navigate to="/login" />} />
+      </Routes>
+    </BrowserRouter>
   )
 }
 
