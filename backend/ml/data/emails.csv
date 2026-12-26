@@ -1,0 +1,501 @@
+sender,subject,body,label,amount,date,merchant,category
+no-reply@payquick.example,Paid to Bike Rentals,"Hi, ₹890.00 sent successfully. To: Bike Rentals. When: 18/10/26. Thanks for using PayQuick.",transaction,890.00,18/10/26,Bike Rentals,Travel
+alerts@northbank.example,Money sent from your account,You have transferred Rs.690.00 to Sunrise Bakery on 03-09-2026. Reference number 913373.,transaction,690.00,03-09-2026,Sunrise Bakery,Food
+updates@crestbank.example,Your statement is ready,Your bill for GOBUS TRAVELS has been generated. Total due: INR 548. Pay by 16 Sep 2026 to avoid late fees.,bill,548,16 Sep 2026,GOBUS TRAVELS,Travel
+hello@onewallet.example,Order paid,"Your order at News Daily Plus is confirmed. You paid ₹33,064.00 on 15-11-2026.",transaction,"33,064.00",15-11-2026,News Daily Plus,Subscription
+no-reply@payquick.example,Payment failed,"Your payment of ₹1,000 to Green Leaf Cafe did not go through. Any amount deducted will come back to you.",other,,,,
+updates@crestbank.example,Account activity,"INR 883.00 spent on Nov 25, 2026. Merchant: City Power. If this was not done by you, block your card.",transaction,883.00,"Nov 25, 2026",City Power,Bills
+updates@crestbank.example,Account activity,"INR 31708.24 spent on 19-10-2026. Merchant: Metro Gas. If this was not done by you, block your card.",transaction,31708.24,19-10-2026,Metro Gas,Bills
+service@zipcard.example,Subscription renewed,"Home Rent renewed your plan and charged ₹21702 to your ZipCard on Dec 4, 2026.",transaction,21702,"Dec 4, 2026",Home Rent,Bills
+no-reply@payquick.example,You have a new reward,"Pay your friends and win up to ₹4,550. Open PayQuick to claim your scratch card.",promotion,,,,
+alerts@northbank.example,Money sent from your account,"You have transferred Rs.37,474.00 to TeleOne Mobile on 9 Sep 2026. Reference number 579434.",transaction,"37,474.00",9 Sep 2026,TeleOne Mobile,Bills
+alerts@northbank.example,Transaction alert,"Dear customer, your debit card XX4417 was used for Rs.522 at Fresh Basket on Dec 7, 2026. Available balance is shown in the app.",transaction,522,"Dec 7, 2026",Fresh Basket,Food
+updates@crestbank.example,Payment could not be completed,"We could not process your payment of INR 17,900 to Urban Grocers. Your account was not charged.",other,,,,
+hello@onewallet.example,Complete your KYC,"Your wallet KYC will expire on Dec 9, 2026. Update your documents in the app.",other,,,,
+updates@crestbank.example,Bill payment pending,"You have not paid Metro Cabs yet. INR 12,664.00 is payable before 03-09-2026.",bill,"12,664.00",03-09-2026,Metro Cabs,Travel
+service@zipcard.example,Your plan renews soon,"Your Smile Dental plan will renew on Oct 18, 2026. You will be charged ₹2,759.00.",bill,"2,759.00","Oct 18, 2026",Smile Dental,Health
+hello@onewallet.example,Autopay scheduled,Autopay is set for STREAMAPP. ₹18829 will leave your wallet on 19-09-2026.,bill,18829,19-09-2026,STREAMAPP,Subscription
+no-reply@payquick.example,Your weekly security tip,Never share your UPI PIN. PayQuick will not ask you for it. Read our tips from 02/11/26.,other,,,,
+alerts@northbank.example,Payment due reminder,Your City Power payment of Rs.845.67 is due on 28/11/26. Please keep enough balance for auto debit.,bill,845.67,28/11/26,City Power,Bills
+no-reply@payquick.example,Payment failed,"Your payment of ₹7,450 to Green Leaf Cafe did not go through. Any amount deducted will come back to you.",other,,,,
+alerts@northbank.example,Debit alert on your account,Rs.37936.23 has been debited from your account XX4417 on 23-11-2026 towards CARE PHARMACY. Not you? Call us now.,transaction,37936.23,23-11-2026,CARE PHARMACY,Health
+hello@onewallet.example,We received your complaint,"We are looking into your complaint number 131208 about a payment of ₹11,000. We will reply soon.",other,,,,
+hello@onewallet.example,Big sale starts now,"The Shoe Planet sale is live. Pay with OneWallet and save ₹7,450.",promotion,,,,
+updates@crestbank.example,Card purchase confirmed,"Thank you for using Crest Bank. A purchase of INR 14,801.00 was made at SKYHOP AIRLINES on 05-10-2026 with card ending 8821.",transaction,"14,801.00",05-10-2026,SKYHOP AIRLINES,Travel
+updates@crestbank.example,Payment could not be completed,"We could not process your payment of INR 7,550 to Daily Dairy. Your account was not charged.",other,,,,
+no-reply@payquick.example,You have a new reward,"Pay your friends and win up to ₹15,950. Open PayQuick to claim your scratch card.",promotion,,,,
+service@zipcard.example,ZipCard used,Your ZipCard ending 3302 was charged ₹409 by Chai Point Express on 10-11-2026.,transaction,409,10-11-2026,Chai Point Express,Food
+hello@onewallet.example,Return accepted,Daily Dairy accepted your return. ₹9418.15 reached your wallet on 9 Dec 2026.,refund,9418.15,9 Dec 2026,Daily Dairy,Food
+hello@onewallet.example,Wallet payment done,Done! SkyHop Airlines got ₹43267.12 from your wallet on 28-11-2026.,transaction,43267.12,28-11-2026,SkyHop Airlines,Travel
+service@zipcard.example,Convert your spends to EMI,"Turn purchases above ₹10,200 into easy EMIs. Low interest for a limited time.",promotion,,,,
+service@zipcard.example,ZipCard used,"Your ZipCard ending 3302 was charged ₹8,286 by SPICE ROUTE KITCHEN on Sep 3, 2026.",transaction,"8,286","Sep 3, 2026",SPICE ROUTE KITCHEN,Food
+updates@crestbank.example,Standing instruction executed,"As per your instruction, INR 1,803.00 was paid to HEALTH FIRST on 8 Sep 2026.",transaction,"1,803.00",8 Sep 2026,HEALTH FIRST,Health
+no-reply@payquick.example,Bill due soon,"Hi, your RIDE NOW bill is here. Amount ₹21,978, due date 16/09/26. Pay it in the app.",bill,"21,978",16/09/26,RIDE NOW,Travel
+updates@crestbank.example,Refund received,"Good news. A refund of INR 14,918.00 from CLEAN CITY SERVICES was added to your account on Sep 21, 2026.",refund,"14,918.00","Sep 21, 2026",CLEAN CITY SERVICES,Bills
+service@zipcard.example,Your plan renews soon,"Your Metro Gas plan will renew on Dec 21, 2026. You will be charged ₹21602.86.",bill,21602.86,"Dec 21, 2026",Metro Gas,Bills
+no-reply@payquick.example,Payment successful,"You paid ₹4,524.00 to LOOM & THREAD on 6 Oct 2026 using UPI. UPI reference: 155164.",transaction,"4,524.00",6 Oct 2026,LOOM & THREAD,Shopping
+hello@onewallet.example,Add money and earn,"Add money to your wallet today and get ₹6,800 extra. Use code WALLET310416.",promotion,,,,
+no-reply@payquick.example,Payment failed,"Your payment of ₹12,700 to Spice Route Kitchen did not go through. Any amount deducted will come back to you.",other,,,,
+alerts@northbank.example,Your one-time password,"246347 is your OTP for a transaction of Rs.11,350. Do not share it with anyone.",other,,,,
+updates@crestbank.example,Your statement is ready,"Your bill for Active Gym has been generated. Total due: INR 12613.51. Pay by Aug 26, 2026 to avoid late fees.",bill,12613.51,"Aug 26, 2026",Active Gym,Health
+alerts@northbank.example,Upcoming auto debit,"Rs.3,762 will be debited on 23 Nov 2026 for Home Rent. No action is needed.",bill,"3,762",23 Nov 2026,Home Rent,Bills
+alerts@northbank.example,Reversal processed,The payment to TeleOne Mobile was reversed. Rs.519.80 was returned to your account on 7 Nov 2026.,refund,519.80,7 Nov 2026,TeleOne Mobile,Bills
+alerts@northbank.example,Debit alert on your account,"Rs.8,581 has been debited from your account XX4417 on Dec 11, 2026 towards Noodle Bar. Not you? Call us now.",transaction,"8,581","Dec 11, 2026",Noodle Bar,Food
+service@zipcard.example,Purchase declined,"A purchase of ₹12,950 at Mega Mart was declined because of a wrong PIN. You have not been charged.",other,,,,
+no-reply@payquick.example,Payment successful,"You paid ₹25,759.00 to Health First on 13-09-2026 using UPI. UPI reference: 343420.",transaction,"25,759.00",13-09-2026,Health First,Health
+updates@crestbank.example,New login to your account,"We noticed a new login to your account on 15-11-2026. If this was you, no action is needed.",other,,,,
+no-reply@payquick.example,Your weekly security tip,Never share your UPI PIN. PayQuick will not ask you for it. Read our tips from 01/10/26.,other,,,,
+alerts@northbank.example,Transaction failed,"Your transaction of Rs.7,950 at Green Leaf Cafe was declined. No money was debited from your account.",other,,,,
+updates@crestbank.example,Festival savings,"Shop at Mega Mart with your Crest card and save up to INR 14,800 on your purchase.",promotion,,,,
+no-reply@payquick.example,Paid to Loom & Thread,"Hi, ₹915 sent successfully. To: Loom & Thread. When: 22 Aug 2026. Thanks for using PayQuick.",transaction,915,22 Aug 2026,Loom & Thread,Shopping
+updates@crestbank.example,Standing instruction executed,"As per your instruction, INR 485 was paid to TRIP PLANNER on 24-11-2026.",transaction,485,24-11-2026,TRIP PLANNER,Travel
+hello@onewallet.example,Money is back in your wallet,"We added ₹708.00 back to your wallet on Nov 5, 2026. Reason: refund by Pizza Corner.",refund,708.00,"Nov 5, 2026",Pizza Corner,Food
+hello@onewallet.example,We received your complaint,"We are looking into your complaint number 629315 about a payment of ₹11,950. We will reply soon.",other,,,,
+hello@onewallet.example,Wallet payment done,"Done! Aqua Water Board got ₹33,009 from your wallet on 08/08/26.",transaction,"33,009",08/08/26,Aqua Water Board,Bills
+no-reply@payquick.example,Payment successful,You paid ₹538.00 to CITY POWER on 13/10/26 using UPI. UPI reference: 888539.,transaction,538.00,13/10/26,CITY POWER,Bills
+no-reply@payquick.example,Payment request,"FRESH BASKET has requested ₹2154.62 from you. Pay before Nov 15, 2026.",bill,2154.62,"Nov 15, 2026",FRESH BASKET,Food
+service@zipcard.example,Weekend deal,"This weekend, use your ZipCard at Style Street and get a flat ₹6,550 off.",promotion,,,,
+updates@crestbank.example,Card purchase confirmed,"Thank you for using Crest Bank. A purchase of INR 15959 was made at CLEAN CITY SERVICES on Sep 15, 2026 with card ending 8821.",transaction,15959,"Sep 15, 2026",CLEAN CITY SERVICES,Bills
+alerts@northbank.example,Amount credited back,Rs.223.00 has been credited to your account XX4417 on 15-10-2026 as a refund from Photo Vault.,refund,223.00,15-10-2026,Photo Vault,Subscription
+hello@onewallet.example,Wallet payment done,"Done! DISH CONNECT got ₹313 from your wallet on Aug 24, 2026.",transaction,313,"Aug 24, 2026",DISH CONNECT,Bills
+updates@crestbank.example,Dispute resolved,"Your dispute with MEGA MART is closed. We have returned INR 3,103.00 to you on Nov 17, 2026.",refund,"3,103.00","Nov 17, 2026",MEGA MART,Shopping
+updates@crestbank.example,Dispute resolved,Your dispute with RIDE NOW is closed. We have returned INR 8598 to you on 16-09-2026.,refund,8598,16-09-2026,RIDE NOW,Travel
+no-reply@payquick.example,Payment successful,You paid ₹44584.50 to City Fuel Station on 20-11-2026 using UPI. UPI reference: 953266.,transaction,44584.50,20-11-2026,City Fuel Station,Travel
+no-reply@payquick.example,Receipt from PayQuick,Receipt. Paid to TUNEBOX. Total ₹44533. Paid on 08-11-2026. Order 901280.,transaction,44533,08-11-2026,TUNEBOX,Subscription
+alerts@northbank.example,Payment due reminder,Your TeleOne Mobile payment of Rs.164.77 is due on 25/12/26. Please keep enough balance for auto debit.,bill,164.77,25/12/26,TeleOne Mobile,Bills
+no-reply@payquick.example,Your refund is complete,"₹7,919 from Biryani House is back in your bank account. Completed on 13-08-2026.",refund,"7,919",13-08-2026,Biryani House,Food
+hello@onewallet.example,Wallet payment done,"Done! Daily Dairy got ₹8,609 from your wallet on 11 Oct 2026.",transaction,"8,609",11 Oct 2026,Daily Dairy,Food
+no-reply@payquick.example,You have a new reward,"Pay your friends and win up to ₹13,500. Open PayQuick to claim your scratch card.",promotion,,,,
+updates@crestbank.example,Account activity,"INR 268 spent on Dec 11, 2026. Merchant: SkyHop Airlines. If this was not done by you, block your card.",transaction,268,"Dec 11, 2026",SkyHop Airlines,Travel
+updates@crestbank.example,Card purchase confirmed,Thank you for using Crest Bank. A purchase of INR 891.22 was made at Fresh Basket on 9 Nov 2026 with card ending 8821.,transaction,891.22,9 Nov 2026,Fresh Basket,Food
+hello@onewallet.example,Add money and earn,"Add money to your wallet today and get ₹12,150 extra. Use code WALLET262934.",promotion,,,,
+no-reply@payquick.example,Your weekly security tip,"Never share your UPI PIN. PayQuick will not ask you for it. Read our tips from Aug 28, 2026.",other,,,,
+service@zipcard.example,ZipCard used,Your ZipCard ending 3302 was charged ₹218.94 by BIRYANI HOUSE on 14/08/26.,transaction,218.94,14/08/26,BIRYANI HOUSE,Food
+updates@crestbank.example,Festival savings,"Shop at Noodle Bar with your Crest card and save up to INR 5,550 on your purchase.",promotion,,,,
+hello@onewallet.example,Complete your KYC,Your wallet KYC will expire on 10/12/26. Update your documents in the app.,other,,,,
+no-reply@payquick.example,Refund update,"STYLE STREET has refunded ₹1,138. We sent it to your bank on Sep 21, 2026.",refund,"1,138","Sep 21, 2026",STYLE STREET,Shopping
+alerts@northbank.example,Upcoming auto debit,Rs.8460.99 will be debited on 07-10-2026 for DAILY DAIRY. No action is needed.,bill,8460.99,07-10-2026,DAILY DAIRY,Food
+no-reply@payquick.example,Payment successful,"You paid ₹2,063 to Active Gym on 26/10/26 using UPI. UPI reference: 928766.",transaction,"2,063",26/10/26,Active Gym,Health
+no-reply@payquick.example,You have a new reward,"Pay your friends and win up to ₹3,600. Open PayQuick to claim your scratch card.",promotion,,,,
+no-reply@payquick.example,Paid to TRIP PLANNER,"Hi, ₹11359 sent successfully. To: TRIP PLANNER. When: Sep 25, 2026. Thanks for using PayQuick.",transaction,11359,"Sep 25, 2026",TRIP PLANNER,Travel
+updates@crestbank.example,Festival savings,"Shop at Mega Mart with your Crest card and save up to INR 2,850 on your purchase.",promotion,,,,
+service@zipcard.example,ZipCard payment reminder,Reminder: ₹34681 for Smile Dental must be paid by 09-09-2026. Ignore this if you have already paid.,bill,34681,09-09-2026,Smile Dental,Health
+no-reply@payquick.example,Paid to StreamApp,"Hi, ₹40631 sent successfully. To: StreamApp. When: Oct 3, 2026. Thanks for using PayQuick.",transaction,40631,"Oct 3, 2026",StreamApp,Subscription
+no-reply@payquick.example,Paid to News Daily Plus,"Hi, ₹1317 sent successfully. To: News Daily Plus. When: 25-08-2026. Thanks for using PayQuick.",transaction,1317,25-08-2026,News Daily Plus,Subscription
+hello@onewallet.example,Time to pay HOME NEST,"Your HOME NEST bill of ₹36201 is waiting. Last date: Oct 24, 2026.",bill,36201,"Oct 24, 2026",HOME NEST,Shopping
+updates@crestbank.example,Bill payment pending,"You have not paid Wellness Labs yet. INR 43,849.00 is payable before 08-10-2026.",bill,"43,849.00",08-10-2026,Wellness Labs,Health
+service@zipcard.example,Your card is on its way,Your new ZipCard was sent on 13-09-2026. Tracking number 852570.,other,,,,
+hello@onewallet.example,Time to pay METRO GAS,"Your METRO GAS bill of ₹33,738 is waiting. Last date: 14-10-2026.",bill,"33,738",14-10-2026,METRO GAS,Bills
+alerts@northbank.example,Your one-time password,"716146 is your OTP for a transaction of Rs.19,350. Do not share it with anyone.",other,,,,
+service@zipcard.example,Subscription renewed,PIZZA CORNER renewed your plan and charged ₹38712 to your ZipCard on 01/12/26.,transaction,38712,01/12/26,PIZZA CORNER,Food
+alerts@northbank.example,Debit alert on your account,Rs.28726 has been debited from your account XX4417 on 14 Sep 2026 towards Airport Parking. Not you? Call us now.,transaction,28726,14 Sep 2026,Airport Parking,Travel
+no-reply@payquick.example,Cashback is waiting,"Get ₹17,250 cashback when you pay at Loom & Thread with PayQuick.",promotion,,,,
+no-reply@payquick.example,Receipt from PayQuick,"Receipt. Paid to Trend Cart. Total ₹40,476.00. Paid on 06-12-2026. Order 427110.",transaction,"40,476.00",06-12-2026,Trend Cart,Shopping
+no-reply@payquick.example,Refund update,QK Retail has refunded ₹704.88. We sent it to your bank on 25-10-2026.,refund,704.88,25-10-2026,QK Retail,Shopping
+updates@crestbank.example,Standing instruction executed,"As per your instruction, INR 39463.64 was paid to Health First on 01/09/26.",transaction,39463.64,01/09/26,Health First,Health
+service@zipcard.example,Subscription renewed,"Eye Care Clinic renewed your plan and charged ₹21,051 to your ZipCard on 6 Dec 2026.",transaction,"21,051",6 Dec 2026,Eye Care Clinic,Health
+hello@onewallet.example,Order paid,"Your order at TUNEBOX is confirmed. You paid ₹243.00 on Sep 13, 2026.",transaction,243.00,"Sep 13, 2026",TUNEBOX,Subscription
+no-reply@payquick.example,Payment failed,"Your payment of ₹17,650 to Trend Cart did not go through. Any amount deducted will come back to you.",other,,,,
+service@zipcard.example,ZipCard payment reminder,Reminder: ₹1745 for PRIME DIAGNOSTICS must be paid by 10-10-2026. Ignore this if you have already paid.,bill,1745,10-10-2026,PRIME DIAGNOSTICS,Health
+service@zipcard.example,Subscription renewed,SkyHop Airlines renewed your plan and charged ₹1207.23 to your ZipCard on 12/11/26.,transaction,1207.23,12/11/26,SkyHop Airlines,Travel
+updates@crestbank.example,Card purchase confirmed,Thank you for using Crest Bank. A purchase of INR 5871 was made at Safe Life Insurance on 20/08/26 with card ending 8821.,transaction,5871,20/08/26,Safe Life Insurance,Bills
+updates@crestbank.example,New login to your account,"We noticed a new login to your account on 03-08-2026. If this was you, no action is needed.",other,,,,
+service@zipcard.example,International purchase,"Purchase approved. Merchant MediQuick, value ₹2677.14, date 09-10-2026. Thank you for using ZipCard.",transaction,2677.14,09-10-2026,MediQuick,Health
+service@zipcard.example,Subscription renewed,"GAME ZONE PRO renewed your plan and charged ₹23,880 to your ZipCard on Oct 23, 2026.",transaction,"23,880","Oct 23, 2026",GAME ZONE PRO,Subscription
+service@zipcard.example,Convert your spends to EMI,Turn purchases above ₹50 into easy EMIs. Low interest for a limited time.,promotion,,,,
+hello@onewallet.example,Order paid,Your order at Book Harbour is confirmed. You paid ₹2041 on 15/12/26.,transaction,2041,15/12/26,Book Harbour,Shopping
+hello@onewallet.example,Complete your KYC,Your wallet KYC will expire on 03/08/26. Update your documents in the app.,other,,,,
+hello@onewallet.example,Order paid,Your order at Ride Now is confirmed. You paid ₹676.43 on 10/09/26.,transaction,676.43,10/09/26,Ride Now,Travel
+service@zipcard.example,Weekend deal,"This weekend, use your ZipCard at Trend Cart and get a flat ₹11,250 off.",promotion,,,,
+no-reply@payquick.example,Paid to FiberNet Broadband,"Hi, ₹34327 sent successfully. To: FiberNet Broadband. When: 10/08/26. Thanks for using PayQuick.",transaction,34327,10/08/26,FiberNet Broadband,Bills
+no-reply@payquick.example,Your refund is complete,₹27656 from Gadget Galaxy is back in your bank account. Completed on 07/11/26.,refund,27656,07/11/26,Gadget Galaxy,Shopping
+alerts@northbank.example,Debit alert on your account,Rs.2936.30 has been debited from your account XX4417 on 22 Dec 2026 towards Active Gym. Not you? Call us now.,transaction,2936.30,22 Dec 2026,Active Gym,Health
+hello@onewallet.example,We received your complaint,"We are looking into your complaint number 907111 about a payment of ₹11,200. We will reply soon.",other,,,,
+no-reply@payquick.example,Your refund is complete,"₹29,589.00 from CLOUDDRIVE is back in your bank account. Completed on 23/12/26.",refund,"29,589.00",23/12/26,CLOUDDRIVE,Subscription
+alerts@northbank.example,Amount credited back,Rs.271.15 has been credited to your account XX4417 on 03/11/26 as a refund from CloudDrive.,refund,271.15,03/11/26,CloudDrive,Subscription
+updates@crestbank.example,Card purchase confirmed,"Thank you for using Crest Bank. A purchase of INR 31,493 was made at CloudDrive on 13 Dec 2026 with card ending 8821.",transaction,"31,493",13 Dec 2026,CloudDrive,Subscription
+alerts@northbank.example,Transaction failed,"Your transaction of Rs.8,450 at QK Retail was declined. No money was debited from your account.",other,,,,
+service@zipcard.example,Cancelled order,"Your order with Care Pharmacy was cancelled. ₹23,464 was put back on your card on 24 Nov 2026.",refund,"23,464",24 Nov 2026,Care Pharmacy,Health
+hello@onewallet.example,Autopay scheduled,"Autopay is set for Active Gym. ₹4,869.00 will leave your wallet on 13 Aug 2026.",bill,"4,869.00",13 Aug 2026,Active Gym,Health
+hello@onewallet.example,Big sale starts now,"The Sunrise Bakery sale is live. Pay with OneWallet and save ₹14,950.",promotion,,,,
+service@zipcard.example,ZipCard used,"Your ZipCard ending 3302 was charged ₹27,768.00 by Eye Care Clinic on 05/08/26.",transaction,"27,768.00",05/08/26,Eye Care Clinic,Health
+alerts@northbank.example,Transaction alert,"Dear customer, your debit card XX4417 was used for Rs.7,955 at Metro Gas on 18 Oct 2026. Available balance is shown in the app.",transaction,"7,955",18 Oct 2026,Metro Gas,Bills
+updates@crestbank.example,Dispute resolved,Your dispute with Fresh Basket is closed. We have returned INR 302 to you on 02-11-2026.,refund,302,02-11-2026,Fresh Basket,Food
+service@zipcard.example,Convert your spends to EMI,"Turn purchases above ₹8,650 into easy EMIs. Low interest for a limited time.",promotion,,,,
+hello@onewallet.example,Time to pay QK Retail,Your QK Retail bill of ₹474 is waiting. Last date: 01/12/26.,bill,474,01/12/26,QK Retail,Shopping
+alerts@northbank.example,Debit alert on your account,Rs.32187.98 has been debited from your account XX4417 on 21 Aug 2026 towards SMILE DENTAL. Not you? Call us now.,transaction,32187.98,21 Aug 2026,SMILE DENTAL,Health
+alerts@northbank.example,Money sent from your account,"You have transferred Rs.9199.13 to Hill View Hotel on Oct 4, 2026. Reference number 427040.",transaction,9199.13,"Oct 4, 2026",Hill View Hotel,Travel
+hello@onewallet.example,Time to pay DISH CONNECT,Your DISH CONNECT bill of ₹40014 is waiting. Last date: 8 Dec 2026.,bill,40014,8 Dec 2026,DISH CONNECT,Bills
+updates@crestbank.example,Your statement is ready,Your bill for MEGA MART has been generated. Total due: INR 44827. Pay by 16-09-2026 to avoid late fees.,bill,44827,16-09-2026,MEGA MART,Shopping
+service@zipcard.example,Credit on your ZipCard,"QK Retail issued a credit of ₹6,759 to your ZipCard on 09/08/26. It will show in your next statement.",refund,"6,759",09/08/26,QK Retail,Shopping
+hello@onewallet.example,Return accepted,"StreamApp accepted your return. ₹29,962 reached your wallet on 21 Nov 2026.",refund,"29,962",21 Nov 2026,StreamApp,Subscription
+service@zipcard.example,Weekend deal,"This weekend, use your ZipCard at Daily Dairy and get a flat ₹9,350 off.",promotion,,,,
+service@zipcard.example,Weekend deal,"This weekend, use your ZipCard at Mega Mart and get a flat ₹13,700 off.",promotion,,,,
+no-reply@payquick.example,Paid to Audio Reads,"Hi, ₹10,752.00 sent successfully. To: Audio Reads. When: 25-10-2026. Thanks for using PayQuick.",transaction,"10,752.00",25-10-2026,Audio Reads,Subscription
+service@zipcard.example,ZipCard used,Your ZipCard ending 3302 was charged ₹914 by Movie Club on 13 Oct 2026.,transaction,914,13 Oct 2026,Movie Club,Subscription
+service@zipcard.example,Purchase declined,"A purchase of ₹17,250 at Home Nest was declined because of a wrong PIN. You have not been charged.",other,,,,
+updates@crestbank.example,Account activity,"INR 20,140 spent on 28 Aug 2026. Merchant: RIDE NOW. If this was not done by you, block your card.",transaction,"20,140",28 Aug 2026,RIDE NOW,Travel
+no-reply@payquick.example,Payment failed,"Your payment of ₹3,750 to Spice Route Kitchen did not go through. Any amount deducted will come back to you.",other,,,,
+service@zipcard.example,Your plan renews soon,"Your CITY FUEL STATION plan will renew on Aug 4, 2026. You will be charged ₹28,085.",bill,"28,085","Aug 4, 2026",CITY FUEL STATION,Travel
+alerts@northbank.example,Special debit card offer,"Spend with your debit card and get Rs.1,150 cashback at Home Nest. Offer valid this month only.",promotion,,,,
+service@zipcard.example,Your card is on its way,Your new ZipCard was sent on 04-09-2026. Tracking number 481377.,other,,,,
+updates@crestbank.example,Account activity,"INR 10,512.00 spent on 22/08/26. Merchant: Metro Gas. If this was not done by you, block your card.",transaction,"10,512.00",22/08/26,Metro Gas,Bills
+updates@crestbank.example,Your statement is ready,"Your bill for TeleOne Mobile has been generated. Total due: INR 9,821.00. Pay by Dec 22, 2026 to avoid late fees.",bill,"9,821.00","Dec 22, 2026",TeleOne Mobile,Bills
+no-reply@payquick.example,Refund update,Society Maintenance has refunded ₹38267.31. We sent it to your bank on 06-08-2026.,refund,38267.31,06-08-2026,Society Maintenance,Bills
+no-reply@payquick.example,Payment successful,You paid ₹508.75 to Safe Life Insurance on 03-08-2026 using UPI. UPI reference: 503457.,transaction,508.75,03-08-2026,Safe Life Insurance,Bills
+updates@crestbank.example,Standing instruction executed,"As per your instruction, INR 27,300.00 was paid to TRIP PLANNER on 28-08-2026.",transaction,"27,300.00",28-08-2026,TRIP PLANNER,Travel
+alerts@northbank.example,Special debit card offer,"Spend with your debit card and get Rs.7,100 cashback at QK Retail. Offer valid this month only.",promotion,,,,
+updates@crestbank.example,Refund received,Good news. A refund of INR 805 from SUNRISE BAKERY was added to your account on 21 Oct 2026.,refund,805,21 Oct 2026,SUNRISE BAKERY,Food
+service@zipcard.example,Subscription renewed,Kids Corner renewed your plan and charged ₹723 to your ZipCard on 10-08-2026.,transaction,723,10-08-2026,Kids Corner,Shopping
+updates@crestbank.example,Dispute resolved,"Your dispute with FRESH BASKET is closed. We have returned INR 7875.73 to you on Dec 12, 2026.",refund,7875.73,"Dec 12, 2026",FRESH BASKET,Food
+updates@crestbank.example,Standing instruction executed,"As per your instruction, INR 938.00 was paid to Game Zone Pro on 23 Oct 2026.",transaction,938.00,23 Oct 2026,Game Zone Pro,Subscription
+service@zipcard.example,ZipCard used,"Your ZipCard ending 3302 was charged ₹31,145.00 by URBAN GROCERS on 17-10-2026.",transaction,"31,145.00",17-10-2026,URBAN GROCERS,Food
+updates@crestbank.example,Bill payment pending,You have not paid Smile Dental yet. INR 37644.88 is payable before 28-08-2026.,bill,37644.88,28-08-2026,Smile Dental,Health
+hello@onewallet.example,Time to pay Gadget Galaxy,Your Gadget Galaxy bill of ₹29314.99 is waiting. Last date: 07/12/26.,bill,29314.99,07/12/26,Gadget Galaxy,Shopping
+no-reply@payquick.example,Bill due soon,"Hi, your Pizza Corner bill is here. Amount ₹892.36, due date 21/08/26. Pay it in the app.",bill,892.36,21/08/26,Pizza Corner,Food
+service@zipcard.example,Your card is on its way,"Your new ZipCard was sent on Nov 15, 2026. Tracking number 963829.",other,,,,
+hello@onewallet.example,Wallet payment done,Done! BOOK HARBOUR got ₹713.45 from your wallet on 11 Dec 2026.,transaction,713.45,11 Dec 2026,BOOK HARBOUR,Shopping
+no-reply@payquick.example,Cashback is waiting,"Get ₹5,550 cashback when you pay at Urban Grocers with PayQuick.",promotion,,,,
+service@zipcard.example,International purchase,"Purchase approved. Merchant GOBUS TRAVELS, value ₹2036.45, date 10-11-2026. Thank you for using ZipCard.",transaction,2036.45,10-11-2026,GOBUS TRAVELS,Travel
+alerts@northbank.example,Your one-time password,"599028 is your OTP for a transaction of Rs.16,900. Do not share it with anyone.",other,,,,
+no-reply@payquick.example,Your refund is complete,"₹4,066 from CODE ACADEMY is back in your bank account. Completed on 02/12/26.",refund,"4,066",02/12/26,CODE ACADEMY,Subscription
+alerts@northbank.example,Your one-time password,"343170 is your OTP for a transaction of Rs.12,450. Do not share it with anyone.",other,,,,
+service@zipcard.example,Convert your spends to EMI,"Turn purchases above ₹19,350 into easy EMIs. Low interest for a limited time.",promotion,,,,
+no-reply@payquick.example,Cashback is waiting,"Get ₹13,350 cashback when you pay at Home Nest with PayQuick.",promotion,,,,
+no-reply@payquick.example,Refund update,Urban Grocers has refunded ₹6097. We sent it to your bank on 06/09/26.,refund,6097,06/09/26,Urban Grocers,Food
+updates@crestbank.example,Upgrade to our premium card,"Earn INR 19,550 in rewards when you spend with the new premium card. No joining fee for selected customers.",promotion,,,,
+updates@crestbank.example,Standing instruction executed,"As per your instruction, INR 24062.46 was paid to Green Leaf Cafe on 07/08/26.",transaction,24062.46,07/08/26,Green Leaf Cafe,Food
+service@zipcard.example,Your plan renews soon,"Your Smile Dental plan will renew on Sep 1, 2026. You will be charged ₹9490.",bill,9490,"Sep 1, 2026",Smile Dental,Health
+hello@onewallet.example,We received your complaint,"We are looking into your complaint number 290724 about a payment of ₹7,250. We will reply soon.",other,,,,
+hello@onewallet.example,Add money and earn,"Add money to your wallet today and get ₹17,550 extra. Use code WALLET742818.",promotion,,,,
+updates@crestbank.example,Upgrade to our premium card,"Earn INR 17,850 in rewards when you spend with the new premium card. No joining fee for selected customers.",promotion,,,,
+updates@crestbank.example,Account activity,"INR 7,012.00 spent on 08-08-2026. Merchant: TuneBox. If this was not done by you, block your card.",transaction,"7,012.00",08-08-2026,TuneBox,Subscription
+hello@onewallet.example,Autopay scheduled,Autopay is set for PHOTO VAULT. ₹29196 will leave your wallet on 18/10/26.,bill,29196,18/10/26,PHOTO VAULT,Subscription
+service@zipcard.example,International purchase,"Purchase approved. Merchant PRIME DIAGNOSTICS, value ₹7,825.00, date Oct 21, 2026. Thank you for using ZipCard.",transaction,"7,825.00","Oct 21, 2026",PRIME DIAGNOSTICS,Health
+no-reply@payquick.example,Your weekly security tip,Never share your UPI PIN. PayQuick will not ask you for it. Read our tips from 11 Nov 2026.,other,,,,
+service@zipcard.example,Convert your spends to EMI,"Turn purchases above ₹10,700 into easy EMIs. Low interest for a limited time.",promotion,,,,
+updates@crestbank.example,Your statement is ready,"Your bill for Game Zone Pro has been generated. Total due: INR 3,136. Pay by 16/11/26 to avoid late fees.",bill,"3,136",16/11/26,Game Zone Pro,Subscription
+alerts@northbank.example,Transaction failed,"Your transaction of Rs.11,550 at Urban Grocers was declined. No money was debited from your account.",other,,,,
+alerts@northbank.example,Transaction alert,"Dear customer, your debit card XX4417 was used for Rs.39,817.00 at Home Nest on Dec 14, 2026. Available balance is shown in the app.",transaction,"39,817.00","Dec 14, 2026",Home Nest,Shopping
+no-reply@payquick.example,Your refund is complete,"₹450 from Style Street is back in your bank account. Completed on Aug 25, 2026.",refund,450,"Aug 25, 2026",Style Street,Shopping
+hello@onewallet.example,Wallet payment done,"Done! Prime Diagnostics got ₹20,877 from your wallet on 27-09-2026.",transaction,"20,877",27-09-2026,Prime Diagnostics,Health
+hello@onewallet.example,Money is back in your wallet,"We added ₹23,840 back to your wallet on 04-10-2026. Reason: refund by STREAMAPP.",refund,"23,840",04-10-2026,STREAMAPP,Subscription
+no-reply@payquick.example,Your weekly security tip,"Never share your UPI PIN. PayQuick will not ask you for it. Read our tips from Dec 23, 2026.",other,,,,
+updates@crestbank.example,Bill payment pending,"You have not paid Bike Rentals yet. INR 8,975 is payable before 11-12-2026.",bill,"8,975",11-12-2026,Bike Rentals,Travel
+service@zipcard.example,Purchase declined,"A purchase of ₹4,050 at Mega Mart was declined because of a wrong PIN. You have not been charged.",other,,,,
+alerts@northbank.example,Upcoming auto debit,"Rs.39718 will be debited on Nov 8, 2026 for YOGA STUDIO. No action is needed.",bill,39718,"Nov 8, 2026",YOGA STUDIO,Health
+updates@crestbank.example,Festival savings,Shop at Style Street with your Crest card and save up to INR 950 on your purchase.,promotion,,,,
+service@zipcard.example,Purchase declined,"A purchase of ₹12,050 at Kids Corner was declined because of a wrong PIN. You have not been charged.",other,,,,
+no-reply@payquick.example,Payment successful,You paid ₹3153.51 to StreamApp on 06/09/26 using UPI. UPI reference: 970813.,transaction,3153.51,06/09/26,StreamApp,Subscription
+no-reply@payquick.example,Your refund is complete,"₹3996.61 from SkyHop Airlines is back in your bank account. Completed on Nov 9, 2026.",refund,3996.61,"Nov 9, 2026",SkyHop Airlines,Travel
+service@zipcard.example,ZipCard payment reminder,Reminder: ₹5162.67 for TeleOne Mobile must be paid by 1 Aug 2026. Ignore this if you have already paid.,bill,5162.67,1 Aug 2026,TeleOne Mobile,Bills
+alerts@northbank.example,Money sent from your account,You have transferred Rs.8939 to Gadget Galaxy on 23/10/26. Reference number 245095.,transaction,8939,23/10/26,Gadget Galaxy,Shopping
+alerts@northbank.example,Debit alert on your account,"Rs.9,005.00 has been debited from your account XX4417 on Sep 6, 2026 towards HOME RENT. Not you? Call us now.",transaction,"9,005.00","Sep 6, 2026",HOME RENT,Bills
+alerts@northbank.example,Transaction alert,"Dear customer, your debit card XX4417 was used for Rs.588 at METRO CABS on 28-09-2026. Available balance is shown in the app.",transaction,588,28-09-2026,METRO CABS,Travel
+hello@onewallet.example,Order paid,"Your order at Yoga Studio is confirmed. You paid ₹8,434 on 4 Sep 2026.",transaction,"8,434",4 Sep 2026,Yoga Studio,Health
+hello@onewallet.example,We received your complaint,"We are looking into your complaint number 491704 about a payment of ₹8,450. We will reply soon.",other,,,,
+updates@crestbank.example,Account activity,"INR 488 spent on 23-09-2026. Merchant: FRESH BASKET. If this was not done by you, block your card.",transaction,488,23-09-2026,FRESH BASKET,Food
+no-reply@payquick.example,Bill due soon,"Hi, your METRO GAS bill is here. Amount ₹9362, due date 22/09/26. Pay it in the app.",bill,9362,22/09/26,METRO GAS,Bills
+service@zipcard.example,Purchase declined,"A purchase of ₹12,150 at QK Retail was declined because of a wrong PIN. You have not been charged.",other,,,,
+hello@onewallet.example,Add money and earn,"Add money to your wallet today and get ₹18,050 extra. Use code WALLET838094.",promotion,,,,
+hello@onewallet.example,Return accepted,"Fresh Basket accepted your return. ₹114.17 reached your wallet on Oct 17, 2026.",refund,114.17,"Oct 17, 2026",Fresh Basket,Food
+service@zipcard.example,Convert your spends to EMI,"Turn purchases above ₹1,100 into easy EMIs. Low interest for a limited time.",promotion,,,,
+updates@crestbank.example,Refund received,"Good news. A refund of INR 18,384 from YOGA STUDIO was added to your account on 22-10-2026.",refund,"18,384",22-10-2026,YOGA STUDIO,Health
+no-reply@payquick.example,Payment successful,You paid ₹1372.96 to Home Nest on 18/11/26 using UPI. UPI reference: 297636.,transaction,1372.96,18/11/26,Home Nest,Shopping
+no-reply@payquick.example,You have a new reward,"Pay your friends and win up to ₹10,550. Open PayQuick to claim your scratch card.",promotion,,,,
+hello@onewallet.example,Money is back in your wallet,"We added ₹8,204.00 back to your wallet on 19/08/26. Reason: refund by RailEasy.",refund,"8,204.00",19/08/26,RailEasy,Travel
+alerts@northbank.example,A loan made for you,"You are pre-approved for a personal loan of up to Rs.19,250. Apply today and get the money in your account.",promotion,,,,
+service@zipcard.example,Subscription renewed,"CODE ACADEMY renewed your plan and charged ₹485.00 to your ZipCard on Sep 28, 2026.",transaction,485.00,"Sep 28, 2026",CODE ACADEMY,Subscription
+hello@onewallet.example,Return accepted,"TeleOne Mobile accepted your return. ₹7342.78 reached your wallet on Sep 19, 2026.",refund,7342.78,"Sep 19, 2026",TeleOne Mobile,Bills
+hello@onewallet.example,You just paid with OneWallet,"₹8043.66 was deducted from your wallet balance on Sep 22, 2026 for City Power. Order number 640490.",transaction,8043.66,"Sep 22, 2026",City Power,Bills
+service@zipcard.example,International purchase,"Purchase approved. Merchant Chai Point Express, value ₹25,855.00, date 14 Aug 2026. Thank you for using ZipCard.",transaction,"25,855.00",14 Aug 2026,Chai Point Express,Food
+alerts@northbank.example,A loan made for you,"You are pre-approved for a personal loan of up to Rs.2,950. Apply today and get the money in your account.",promotion,,,,
+alerts@northbank.example,Amount credited back,"Rs.41,929 has been credited to your account XX4417 on 23 Dec 2026 as a refund from RIDE NOW.",refund,"41,929",23 Dec 2026,RIDE NOW,Travel
+alerts@northbank.example,Special debit card offer,"Spend with your debit card and get Rs.2,350 cashback at Book Harbour. Offer valid this month only.",promotion,,,,
+hello@onewallet.example,Big sale starts now,"The Style Street sale is live. Pay with OneWallet and save ₹15,700.",promotion,,,,
+no-reply@payquick.example,Receipt from PayQuick,"Receipt. Paid to TuneBox. Total ₹31,040. Paid on Nov 11, 2026. Order 576919.",transaction,"31,040","Nov 11, 2026",TuneBox,Subscription
+alerts@northbank.example,Upcoming auto debit,"Rs.8,076 will be debited on Aug 11, 2026 for Society Maintenance. No action is needed.",bill,"8,076","Aug 11, 2026",Society Maintenance,Bills
+service@zipcard.example,Cancelled order,Your order with Style Street was cancelled. ₹8758.60 was put back on your card on 16-10-2026.,refund,8758.60,16-10-2026,Style Street,Shopping
+hello@onewallet.example,Complete your KYC,Your wallet KYC will expire on 20-12-2026. Update your documents in the app.,other,,,,
+updates@crestbank.example,Refund received,"Good news. A refund of INR 9775.43 from Aqua Water Board was added to your account on Nov 21, 2026.",refund,9775.43,"Nov 21, 2026",Aqua Water Board,Bills
+service@zipcard.example,Credit on your ZipCard,Shoe Planet issued a credit of ₹429 to your ZipCard on 21/09/26. It will show in your next statement.,refund,429,21/09/26,Shoe Planet,Shopping
+updates@crestbank.example,New login to your account,"We noticed a new login to your account on 22/12/26. If this was you, no action is needed.",other,,,,
+service@zipcard.example,Weekend deal,"This weekend, use your ZipCard at Biryani House and get a flat ₹14,900 off.",promotion,,,,
+no-reply@payquick.example,Payment request,GADGET GALAXY has requested ₹2823 from you. Pay before 11/09/26.,bill,2823,11/09/26,GADGET GALAXY,Shopping
+hello@onewallet.example,Order paid,"Your order at Code Academy is confirmed. You paid ₹911.00 on Aug 28, 2026.",transaction,911.00,"Aug 28, 2026",Code Academy,Subscription
+alerts@northbank.example,Amount credited back,Rs.376 has been credited to your account XX4417 on 10-08-2026 as a refund from City Hospital.,refund,376,10-08-2026,City Hospital,Health
+no-reply@payquick.example,Refund update,"Style Street has refunded ₹6281.81. We sent it to your bank on Dec 19, 2026.",refund,6281.81,"Dec 19, 2026",Style Street,Shopping
+service@zipcard.example,Credit on your ZipCard,RAILEASY issued a credit of ₹4588.17 to your ZipCard on 17/10/26. It will show in your next statement.,refund,4588.17,17/10/26,RAILEASY,Travel
+alerts@northbank.example,Money sent from your account,"You have transferred Rs.8,430.00 to FitPass on 14 Oct 2026. Reference number 195656.",transaction,"8,430.00",14 Oct 2026,FitPass,Subscription
+service@zipcard.example,Subscription renewed,Spice Route Kitchen renewed your plan and charged ₹195.47 to your ZipCard on 13/08/26.,transaction,195.47,13/08/26,Spice Route Kitchen,Food
+alerts@northbank.example,Transaction failed,Your transaction of Rs.500 at Biryani House was declined. No money was debited from your account.,other,,,,
+updates@crestbank.example,New login to your account,"We noticed a new login to your account on 19/08/26. If this was you, no action is needed.",other,,,,
+hello@onewallet.example,Time to pay METRO GAS,Your METRO GAS bill of ₹582.73 is waiting. Last date: 7 Nov 2026.,bill,582.73,7 Nov 2026,METRO GAS,Bills
+hello@onewallet.example,Autopay scheduled,Autopay is set for Daily Dairy. ₹40229 will leave your wallet on 10 Aug 2026.,bill,40229,10 Aug 2026,Daily Dairy,Food
+alerts@northbank.example,Transaction alert,"Dear customer, your debit card XX4417 was used for Rs.26236.66 at SkyHop Airlines on 17/12/26. Available balance is shown in the app.",transaction,26236.66,17/12/26,SkyHop Airlines,Travel
+alerts@northbank.example,Reversal processed,"The payment to GoBus Travels was reversed. Rs.3139 was returned to your account on Aug 2, 2026.",refund,3139,"Aug 2, 2026",GoBus Travels,Travel
+alerts@northbank.example,Upcoming auto debit,Rs.144 will be debited on 16-09-2026 for Urban Grocers. No action is needed.,bill,144,16-09-2026,Urban Grocers,Food
+hello@onewallet.example,Autopay scheduled,"Autopay is set for KIDS CORNER. ₹43,804 will leave your wallet on 22 Aug 2026.",bill,"43,804",22 Aug 2026,KIDS CORNER,Shopping
+no-reply@payquick.example,Bill due soon,"Hi, your GoBus Travels bill is here. Amount ₹5444.85, due date 14/09/26. Pay it in the app.",bill,5444.85,14/09/26,GoBus Travels,Travel
+updates@crestbank.example,Standing instruction executed,"As per your instruction, INR 167.93 was paid to Biryani House on 13/11/26.",transaction,167.93,13/11/26,Biryani House,Food
+alerts@northbank.example,Amount credited back,Rs.3545 has been credited to your account XX4417 on 10/11/26 as a refund from GREEN LEAF CAFE.,refund,3545,10/11/26,GREEN LEAF CAFE,Food
+service@zipcard.example,International purchase,"Purchase approved. Merchant TUNEBOX, value ₹961, date 16 Oct 2026. Thank you for using ZipCard.",transaction,961,16 Oct 2026,TUNEBOX,Subscription
+hello@onewallet.example,Money is back in your wallet,"We added ₹2291.83 back to your wallet on Nov 3, 2026. Reason: refund by Health First.",refund,2291.83,"Nov 3, 2026",Health First,Health
+no-reply@payquick.example,Receipt from PayQuick,"Receipt. Paid to AQUA WATER BOARD. Total ₹2,215.00. Paid on 05/12/26. Order 971776.",transaction,"2,215.00",05/12/26,AQUA WATER BOARD,Bills
+updates@crestbank.example,Account activity,"INR 39524.86 spent on 10/08/26. Merchant: KIDS CORNER. If this was not done by you, block your card.",transaction,39524.86,10/08/26,KIDS CORNER,Shopping
+hello@onewallet.example,Return accepted,Spice Route Kitchen accepted your return. ₹1790.66 reached your wallet on 4 Dec 2026.,refund,1790.66,4 Dec 2026,Spice Route Kitchen,Food
+updates@crestbank.example,Account activity,"INR 449 spent on 03-10-2026. Merchant: RailEasy. If this was not done by you, block your card.",transaction,449,03-10-2026,RailEasy,Travel
+hello@onewallet.example,You just paid with OneWallet,"₹560.00 was deducted from your wallet balance on Dec 13, 2026 for TREND CART. Order number 299055.",transaction,560.00,"Dec 13, 2026",TREND CART,Shopping
+alerts@northbank.example,Special debit card offer,"Spend with your debit card and get Rs.2,050 cashback at Noodle Bar. Offer valid this month only.",promotion,,,,
+hello@onewallet.example,Time to pay Society Maintenance,Your Society Maintenance bill of ₹660 is waiting. Last date: 14/12/26.,bill,660,14/12/26,Society Maintenance,Bills
+hello@onewallet.example,You just paid with OneWallet,₹373 was deducted from your wallet balance on 09/09/26 for EYE CARE CLINIC. Order number 898462.,transaction,373,09/09/26,EYE CARE CLINIC,Health
+service@zipcard.example,Cancelled order,Your order with Care Pharmacy was cancelled. ₹324 was put back on your card on 19 Oct 2026.,refund,324,19 Oct 2026,Care Pharmacy,Health
+service@zipcard.example,Credit on your ZipCard,"TeleOne Mobile issued a credit of ₹22,807 to your ZipCard on Aug 5, 2026. It will show in your next statement.",refund,"22,807","Aug 5, 2026",TeleOne Mobile,Bills
+no-reply@payquick.example,Your refund is complete,₹5831 from TuneBox is back in your bank account. Completed on 03/10/26.,refund,5831,03/10/26,TuneBox,Subscription
+alerts@northbank.example,Your one-time password,730823 is your OTP for a transaction of Rs.550. Do not share it with anyone.,other,,,,
+service@zipcard.example,ZipCard used,"Your ZipCard ending 3302 was charged ₹1,627 by Active Gym on Nov 25, 2026.",transaction,"1,627","Nov 25, 2026",Active Gym,Health
+updates@crestbank.example,Dispute resolved,"Your dispute with Eye Care Clinic is closed. We have returned INR 38130 to you on Sep 1, 2026.",refund,38130,"Sep 1, 2026",Eye Care Clinic,Health
+no-reply@payquick.example,Cashback is waiting,"Get ₹3,500 cashback when you pay at Style Street with PayQuick.",promotion,,,,
+alerts@northbank.example,Amount credited back,"Rs.40,044.00 has been credited to your account XX4417 on Aug 28, 2026 as a refund from TRIP PLANNER.",refund,"40,044.00","Aug 28, 2026",TRIP PLANNER,Travel
+alerts@northbank.example,Your one-time password,"952924 is your OTP for a transaction of Rs.3,050. Do not share it with anyone.",other,,,,
+no-reply@payquick.example,Cashback is waiting,"Get ₹12,400 cashback when you pay at Spice Route Kitchen with PayQuick.",promotion,,,,
+alerts@northbank.example,Debit alert on your account,Rs.8454.99 has been debited from your account XX4417 on 5 Sep 2026 towards News Daily Plus. Not you? Call us now.,transaction,8454.99,5 Sep 2026,News Daily Plus,Subscription
+service@zipcard.example,ZipCard used,"Your ZipCard ending 3302 was charged ₹14,980 by Safe Life Insurance on 04-10-2026.",transaction,"14,980",04-10-2026,Safe Life Insurance,Bills
+service@zipcard.example,International purchase,"Purchase approved. Merchant Clean City Services, value ₹945.00, date Sep 15, 2026. Thank you for using ZipCard.",transaction,945.00,"Sep 15, 2026",Clean City Services,Bills
+alerts@northbank.example,Reversal processed,"The payment to RAILEASY was reversed. Rs.35,968.00 was returned to your account on 09-09-2026.",refund,"35,968.00",09-09-2026,RAILEASY,Travel
+alerts@northbank.example,Amount credited back,Rs.833 has been credited to your account XX4417 on 1 Oct 2026 as a refund from Society Maintenance.,refund,833,1 Oct 2026,Society Maintenance,Bills
+updates@crestbank.example,New login to your account,"We noticed a new login to your account on 17 Dec 2026. If this was you, no action is needed.",other,,,,
+hello@onewallet.example,You just paid with OneWallet,₹40405.84 was deducted from your wallet balance on 22 Dec 2026 for CITY HOSPITAL. Order number 591699.,transaction,40405.84,22 Dec 2026,CITY HOSPITAL,Health
+updates@crestbank.example,Account activity,"INR 275.69 spent on 09/12/26. Merchant: City Hospital. If this was not done by you, block your card.",transaction,275.69,09/12/26,City Hospital,Health
+alerts@northbank.example,Money sent from your account,You have transferred Rs.40108.25 to Ride Now on 3 Dec 2026. Reference number 838797.,transaction,40108.25,3 Dec 2026,Ride Now,Travel
+hello@onewallet.example,We received your complaint,"We are looking into your complaint number 234966 about a payment of ₹4,450. We will reply soon.",other,,,,
+alerts@northbank.example,Transaction alert,"Dear customer, your debit card XX4417 was used for Rs.559.99 at Kids Corner on 11/10/26. Available balance is shown in the app.",transaction,559.99,11/10/26,Kids Corner,Shopping
+no-reply@payquick.example,Receipt from PayQuick,"Receipt. Paid to Aqua Water Board. Total ₹34970. Paid on Sep 22, 2026. Order 779112.",transaction,34970,"Sep 22, 2026",Aqua Water Board,Bills
+no-reply@payquick.example,Receipt from PayQuick,Receipt. Paid to Eye Care Clinic. Total ₹880.00. Paid on 27/12/26. Order 728038.,transaction,880.00,27/12/26,Eye Care Clinic,Health
+updates@crestbank.example,Card purchase confirmed,Thank you for using Crest Bank. A purchase of INR 8912.22 was made at Airport Parking on 24 Nov 2026 with card ending 8821.,transaction,8912.22,24 Nov 2026,Airport Parking,Travel
+no-reply@payquick.example,Payment failed,"Your payment of ₹2,600 to Pizza Corner did not go through. Any amount deducted will come back to you.",other,,,,
+no-reply@payquick.example,Payment request,"METRO GAS has requested ₹33962.45 from you. Pay before Sep 25, 2026.",bill,33962.45,"Sep 25, 2026",METRO GAS,Bills
+no-reply@payquick.example,You have a new reward,"Pay your friends and win up to ₹7,200. Open PayQuick to claim your scratch card.",promotion,,,,
+alerts@northbank.example,A loan made for you,"You are pre-approved for a personal loan of up to Rs.16,600. Apply today and get the money in your account.",promotion,,,,
+alerts@northbank.example,Your one-time password,"908323 is your OTP for a transaction of Rs.2,400. Do not share it with anyone.",other,,,,
+service@zipcard.example,ZipCard payment reminder,"Reminder: ₹39,042 for NEWS DAILY PLUS must be paid by 17-09-2026. Ignore this if you have already paid.",bill,"39,042",17-09-2026,NEWS DAILY PLUS,Subscription
+no-reply@payquick.example,Payment request,"DISH CONNECT has requested ₹5,895 from you. Pay before Sep 4, 2026.",bill,"5,895","Sep 4, 2026",DISH CONNECT,Bills
+hello@onewallet.example,You just paid with OneWallet,"₹10,923.00 was deducted from your wallet balance on 19/09/26 for MediQuick. Order number 190951.",transaction,"10,923.00",19/09/26,MediQuick,Health
+service@zipcard.example,Subscription renewed,GREEN LEAF CAFE renewed your plan and charged ₹39971 to your ZipCard on 19 Aug 2026.,transaction,39971,19 Aug 2026,GREEN LEAF CAFE,Food
+alerts@northbank.example,A loan made for you,"You are pre-approved for a personal loan of up to Rs.15,950. Apply today and get the money in your account.",promotion,,,,
+no-reply@payquick.example,Cashback is waiting,"Get ₹6,650 cashback when you pay at Sunrise Bakery with PayQuick.",promotion,,,,
+alerts@northbank.example,Money sent from your account,You have transferred Rs.554.55 to SAFE LIFE INSURANCE on 09-08-2026. Reference number 132653.,transaction,554.55,09-08-2026,SAFE LIFE INSURANCE,Bills
+alerts@northbank.example,Reversal processed,"The payment to CITY HOSPITAL was reversed. Rs.7510.76 was returned to your account on Aug 28, 2026.",refund,7510.76,"Aug 28, 2026",CITY HOSPITAL,Health
+no-reply@payquick.example,Receipt from PayQuick,Receipt. Paid to Sunrise Bakery. Total ₹652.00. Paid on 8 Dec 2026. Order 416422.,transaction,652.00,8 Dec 2026,Sunrise Bakery,Food
+hello@onewallet.example,Complete your KYC,"Your wallet KYC will expire on Aug 27, 2026. Update your documents in the app.",other,,,,
+service@zipcard.example,International purchase,"Purchase approved. Merchant SkyHop Airlines, value ₹476.00, date Aug 7, 2026. Thank you for using ZipCard.",transaction,476.00,"Aug 7, 2026",SkyHop Airlines,Travel
+alerts@northbank.example,Money sent from your account,"You have transferred Rs.26,003 to Green Leaf Cafe on 06-09-2026. Reference number 711484.",transaction,"26,003",06-09-2026,Green Leaf Cafe,Food
+service@zipcard.example,Your card is on its way,Your new ZipCard was sent on 14 Sep 2026. Tracking number 872663.,other,,,,
+service@zipcard.example,Convert your spends to EMI,"Turn purchases above ₹15,900 into easy EMIs. Low interest for a limited time.",promotion,,,,
+updates@crestbank.example,Card purchase confirmed,"Thank you for using Crest Bank. A purchase of INR 9625.44 was made at FIBERNET BROADBAND on Oct 3, 2026 with card ending 8821.",transaction,9625.44,"Oct 3, 2026",FIBERNET BROADBAND,Bills
+updates@crestbank.example,Standing instruction executed,"As per your instruction, INR 32028.96 was paid to Gadget Galaxy on Sep 24, 2026.",transaction,32028.96,"Sep 24, 2026",Gadget Galaxy,Shopping
+hello@onewallet.example,Time to pay SHOE PLANET,"Your SHOE PLANET bill of ₹36,256.00 is waiting. Last date: 23-12-2026.",bill,"36,256.00",23-12-2026,SHOE PLANET,Shopping
+updates@crestbank.example,Upgrade to our premium card,"Earn INR 17,250 in rewards when you spend with the new premium card. No joining fee for selected customers.",promotion,,,,
+no-reply@payquick.example,Paid to Style Street,"Hi, ₹2336.94 sent successfully. To: Style Street. When: Dec 16, 2026. Thanks for using PayQuick.",transaction,2336.94,"Dec 16, 2026",Style Street,Shopping
+hello@onewallet.example,We received your complaint,"We are looking into your complaint number 379901 about a payment of ₹8,200. We will reply soon.",other,,,,
+service@zipcard.example,ZipCard used,"Your ZipCard ending 3302 was charged ₹13,994 by KIDS CORNER on Nov 21, 2026.",transaction,"13,994","Nov 21, 2026",KIDS CORNER,Shopping
+alerts@northbank.example,Upcoming auto debit,"Rs.23,982.00 will be debited on 12/10/26 for Dish Connect. No action is needed.",bill,"23,982.00",12/10/26,Dish Connect,Bills
+hello@onewallet.example,Autopay scheduled,Autopay is set for Mega Mart. ₹933.81 will leave your wallet on 28/11/26.,bill,933.81,28/11/26,Mega Mart,Shopping
+updates@crestbank.example,Card purchase confirmed,Thank you for using Crest Bank. A purchase of INR 548.00 was made at Mega Mart on 12-11-2026 with card ending 8821.,transaction,548.00,12-11-2026,Mega Mart,Shopping
+hello@onewallet.example,Order paid,"Your order at Health First is confirmed. You paid ₹5402 on Aug 21, 2026.",transaction,5402,"Aug 21, 2026",Health First,Health
+no-reply@payquick.example,Your refund is complete,₹7870.41 from Urban Grocers is back in your bank account. Completed on 24 Oct 2026.,refund,7870.41,24 Oct 2026,Urban Grocers,Food
+no-reply@payquick.example,Receipt from PayQuick,Receipt. Paid to Movie Club. Total ₹914.83. Paid on 13/10/26. Order 563864.,transaction,914.83,13/10/26,Movie Club,Subscription
+updates@crestbank.example,Account activity,"INR 24280 spent on 14-10-2026. Merchant: Metro Cabs. If this was not done by you, block your card.",transaction,24280,14-10-2026,Metro Cabs,Travel
+service@zipcard.example,Credit on your ZipCard,"STREAMAPP issued a credit of ₹10,810 to your ZipCard on 22-10-2026. It will show in your next statement.",refund,"10,810",22-10-2026,STREAMAPP,Subscription
+alerts@northbank.example,A loan made for you,"You are pre-approved for a personal loan of up to Rs.3,250. Apply today and get the money in your account.",promotion,,,,
+updates@crestbank.example,Bill payment pending,You have not paid Care Pharmacy yet. INR 3393 is payable before 18/11/26.,bill,3393,18/11/26,Care Pharmacy,Health
+service@zipcard.example,Subscription renewed,"TuneBox renewed your plan and charged ₹36504.91 to your ZipCard on Aug 10, 2026.",transaction,36504.91,"Aug 10, 2026",TuneBox,Subscription
+hello@onewallet.example,You just paid with OneWallet,"₹44,973.00 was deducted from your wallet balance on Oct 9, 2026 for Home Rent. Order number 312994.",transaction,"44,973.00","Oct 9, 2026",Home Rent,Bills
+hello@onewallet.example,Big sale starts now,"The Gadget Galaxy sale is live. Pay with OneWallet and save ₹14,500.",promotion,,,,
+alerts@northbank.example,Debit alert on your account,Rs.381 has been debited from your account XX4417 on 19-11-2026 towards CITY HOSPITAL. Not you? Call us now.,transaction,381,19-11-2026,CITY HOSPITAL,Health
+no-reply@payquick.example,Payment successful,You paid ₹38956 to RailEasy on 04/08/26 using UPI. UPI reference: 550664.,transaction,38956,04/08/26,RailEasy,Travel
+hello@onewallet.example,We received your complaint,"We are looking into your complaint number 693246 about a payment of ₹1,750. We will reply soon.",other,,,,
+no-reply@payquick.example,Bill due soon,"Hi, your Trip Planner bill is here. Amount ₹8,245, due date 07/10/26. Pay it in the app.",bill,"8,245",07/10/26,Trip Planner,Travel
+service@zipcard.example,Credit on your ZipCard,GOBUS TRAVELS issued a credit of ₹150.00 to your ZipCard on 01-11-2026. It will show in your next statement.,refund,150.00,01-11-2026,GOBUS TRAVELS,Travel
+no-reply@payquick.example,Payment request,Society Maintenance has requested ₹249.38 from you. Pay before 8 Aug 2026.,bill,249.38,8 Aug 2026,Society Maintenance,Bills
+hello@onewallet.example,Add money and earn,"Add money to your wallet today and get ₹14,500 extra. Use code WALLET142027.",promotion,,,,
+alerts@northbank.example,Special debit card offer,"Spend with your debit card and get Rs.4,500 cashback at Kids Corner. Offer valid this month only.",promotion,,,,
+no-reply@payquick.example,Payment failed,Your payment of ₹150 to Kids Corner did not go through. Any amount deducted will come back to you.,other,,,,
+alerts@northbank.example,Reversal processed,The payment to SOCIETY MAINTENANCE was reversed. Rs.782 was returned to your account on 6 Nov 2026.,refund,782,6 Nov 2026,SOCIETY MAINTENANCE,Bills
+hello@onewallet.example,Big sale starts now,"The Daily Dairy sale is live. Pay with OneWallet and save ₹12,350.",promotion,,,,
+hello@onewallet.example,Order paid,Your order at QK Retail is confirmed. You paid ₹568 on 2 Oct 2026.,transaction,568,2 Oct 2026,QK Retail,Shopping
+service@zipcard.example,Credit on your ZipCard,"Fresh Basket issued a credit of ₹1,927.00 to your ZipCard on 22/10/26. It will show in your next statement.",refund,"1,927.00",22/10/26,Fresh Basket,Food
+no-reply@payquick.example,Your weekly security tip,Never share your UPI PIN. PayQuick will not ask you for it. Read our tips from 14/08/26.,other,,,,
+hello@onewallet.example,Wallet payment done,"Done! MOVIE CLUB got ₹6,813.00 from your wallet on 18/08/26.",transaction,"6,813.00",18/08/26,MOVIE CLUB,Subscription
+hello@onewallet.example,Money is back in your wallet,We added ₹899 back to your wallet on 20/08/26. Reason: refund by GAME ZONE PRO.,refund,899,20/08/26,GAME ZONE PRO,Subscription
+updates@crestbank.example,New login to your account,"We noticed a new login to your account on 14-09-2026. If this was you, no action is needed.",other,,,,
+alerts@northbank.example,Payment due reminder,Your Movie Club payment of Rs.515 is due on 18 Oct 2026. Please keep enough balance for auto debit.,bill,515,18 Oct 2026,Movie Club,Subscription
+updates@crestbank.example,Standing instruction executed,"As per your instruction, INR 988.00 was paid to PIZZA CORNER on 18-12-2026.",transaction,988.00,18-12-2026,PIZZA CORNER,Food
+updates@crestbank.example,Account activity,"INR 4,263 spent on 13 Dec 2026. Merchant: News Daily Plus. If this was not done by you, block your card.",transaction,"4,263",13 Dec 2026,News Daily Plus,Subscription
+updates@crestbank.example,Bill payment pending,You have not paid Green Leaf Cafe yet. INR 17374.62 is payable before 12/10/26.,bill,17374.62,12/10/26,Green Leaf Cafe,Food
+no-reply@payquick.example,Bill due soon,"Hi, your SAFE LIFE INSURANCE bill is here. Amount ₹105, due date 13 Sep 2026. Pay it in the app.",bill,105,13 Sep 2026,SAFE LIFE INSURANCE,Bills
+no-reply@payquick.example,Payment successful,"You paid ₹14,081 to Wellness Labs on Oct 18, 2026 using UPI. UPI reference: 659024.",transaction,"14,081","Oct 18, 2026",Wellness Labs,Health
+no-reply@payquick.example,Payment successful,"You paid ₹40716.48 to Prime Diagnostics on Dec 9, 2026 using UPI. UPI reference: 870214.",transaction,40716.48,"Dec 9, 2026",Prime Diagnostics,Health
+hello@onewallet.example,Big sale starts now,"The Urban Grocers sale is live. Pay with OneWallet and save ₹5,350.",promotion,,,,
+hello@onewallet.example,Add money and earn,"Add money to your wallet today and get ₹2,350 extra. Use code WALLET189450.",promotion,,,,
+updates@crestbank.example,Upgrade to our premium card,"Earn INR 3,750 in rewards when you spend with the new premium card. No joining fee for selected customers.",promotion,,,,
+updates@crestbank.example,New login to your account,"We noticed a new login to your account on Oct 21, 2026. If this was you, no action is needed.",other,,,,
+hello@onewallet.example,Complete your KYC,Your wallet KYC will expire on 6 Sep 2026. Update your documents in the app.,other,,,,
+no-reply@payquick.example,Bill due soon,"Hi, your TeleOne Mobile bill is here. Amount ₹16,914.00, due date Nov 22, 2026. Pay it in the app.",bill,"16,914.00","Nov 22, 2026",TeleOne Mobile,Bills
+updates@crestbank.example,Upgrade to our premium card,"Earn INR 5,400 in rewards when you spend with the new premium card. No joining fee for selected customers.",promotion,,,,
+hello@onewallet.example,Order paid,"Your order at GAME ZONE PRO is confirmed. You paid ₹767 on Nov 14, 2026.",transaction,767,"Nov 14, 2026",GAME ZONE PRO,Subscription
+service@zipcard.example,Cancelled order,"Your order with SOCIETY MAINTENANCE was cancelled. ₹3,571 was put back on your card on 3 Nov 2026.",refund,"3,571",3 Nov 2026,SOCIETY MAINTENANCE,Bills
+updates@crestbank.example,Card purchase confirmed,"Thank you for using Crest Bank. A purchase of INR 4,505.00 was made at Home Nest on Nov 18, 2026 with card ending 8821.",transaction,"4,505.00","Nov 18, 2026",Home Nest,Shopping
+updates@crestbank.example,Festival savings,"Shop at Gadget Galaxy with your Crest card and save up to INR 6,750 on your purchase.",promotion,,,,
+updates@crestbank.example,Bill payment pending,You have not paid Yoga Studio yet. INR 8899 is payable before 14 Sep 2026.,bill,8899,14 Sep 2026,Yoga Studio,Health
+service@zipcard.example,Cancelled order,"Your order with Society Maintenance was cancelled. ₹1,749.00 was put back on your card on 14 Sep 2026.",refund,"1,749.00",14 Sep 2026,Society Maintenance,Bills
+hello@onewallet.example,Add money and earn,"Add money to your wallet today and get ₹10,700 extra. Use code WALLET250038.",promotion,,,,
+alerts@northbank.example,Transaction alert,"Dear customer, your debit card XX4417 was used for Rs.8,478.00 at TeleOne Mobile on Nov 25, 2026. Available balance is shown in the app.",transaction,"8,478.00","Nov 25, 2026",TeleOne Mobile,Bills
+alerts@northbank.example,Money sent from your account,You have transferred Rs.15118 to Aqua Water Board on 27/12/26. Reference number 995993.,transaction,15118,27/12/26,Aqua Water Board,Bills
+no-reply@payquick.example,You have a new reward,"Pay your friends and win up to ₹19,000. Open PayQuick to claim your scratch card.",promotion,,,,
+service@zipcard.example,Cancelled order,Your order with Sunrise Bakery was cancelled. ₹844 was put back on your card on 14-11-2026.,refund,844,14-11-2026,Sunrise Bakery,Food
+service@zipcard.example,Your card is on its way,Your new ZipCard was sent on 15-11-2026. Tracking number 211035.,other,,,,
+alerts@northbank.example,Payment due reminder,"Your CLOUDDRIVE payment of Rs.1,833.00 is due on 03/10/26. Please keep enough balance for auto debit.",bill,"1,833.00",03/10/26,CLOUDDRIVE,Subscription
+updates@crestbank.example,Refund received,"Good news. A refund of INR 3,018 from StreamApp was added to your account on 16-08-2026.",refund,"3,018",16-08-2026,StreamApp,Subscription
+alerts@northbank.example,Transaction alert,"Dear customer, your debit card XX4417 was used for Rs.299.59 at StreamApp on 25 Dec 2026. Available balance is shown in the app.",transaction,299.59,25 Dec 2026,StreamApp,Subscription
+alerts@northbank.example,Payment due reminder,Your CloudDrive payment of Rs.44995.50 is due on 10-10-2026. Please keep enough balance for auto debit.,bill,44995.50,10-10-2026,CloudDrive,Subscription
+no-reply@payquick.example,Payment request,CITY HOSPITAL has requested ₹506 from you. Pay before 01-11-2026.,bill,506,01-11-2026,CITY HOSPITAL,Health
+alerts@northbank.example,Money sent from your account,You have transferred Rs.23045.75 to Ride Now on 17-08-2026. Reference number 644559.,transaction,23045.75,17-08-2026,Ride Now,Travel
+hello@onewallet.example,You just paid with OneWallet,₹772.00 was deducted from your wallet balance on 18/10/26 for BIRYANI HOUSE. Order number 950916.,transaction,772.00,18/10/26,BIRYANI HOUSE,Food
+service@zipcard.example,International purchase,"Purchase approved. Merchant TELEONE MOBILE, value ₹10,110, date 12-11-2026. Thank you for using ZipCard.",transaction,"10,110",12-11-2026,TELEONE MOBILE,Bills
+alerts@northbank.example,Your one-time password,"831351 is your OTP for a transaction of Rs.17,950. Do not share it with anyone.",other,,,,
+updates@crestbank.example,Refund received,Good news. A refund of INR 1480 from Gadget Galaxy was added to your account on 09-12-2026.,refund,1480,09-12-2026,Gadget Galaxy,Shopping
+hello@onewallet.example,Wallet payment done,"Done! Aqua Water Board got ₹39776.79 from your wallet on Dec 5, 2026.",transaction,39776.79,"Dec 5, 2026",Aqua Water Board,Bills
+alerts@northbank.example,Debit alert on your account,Rs.36267.74 has been debited from your account XX4417 on 18 Aug 2026 towards CODE ACADEMY. Not you? Call us now.,transaction,36267.74,18 Aug 2026,CODE ACADEMY,Subscription
+alerts@northbank.example,Reversal processed,"The payment to EYE CARE CLINIC was reversed. Rs.35,663 was returned to your account on 20/10/26.",refund,"35,663",20/10/26,EYE CARE CLINIC,Health
+hello@onewallet.example,Wallet payment done,"Done! City Fuel Station got ₹14,496 from your wallet on 27 Sep 2026.",transaction,"14,496",27 Sep 2026,City Fuel Station,Travel
+hello@onewallet.example,You just paid with OneWallet,"₹9,044.00 was deducted from your wallet balance on 27 Nov 2026 for Book Harbour. Order number 814827.",transaction,"9,044.00",27 Nov 2026,Book Harbour,Shopping
+updates@crestbank.example,Festival savings,"Shop at Mega Mart with your Crest card and save up to INR 13,850 on your purchase.",promotion,,,,
+hello@onewallet.example,Return accepted,"GoBus Travels accepted your return. ₹7,438.00 reached your wallet on 08/08/26.",refund,"7,438.00",08/08/26,GoBus Travels,Travel
+alerts@northbank.example,Money sent from your account,You have transferred Rs.664.00 to STREAMAPP on 18-10-2026. Reference number 200992.,transaction,664.00,18-10-2026,STREAMAPP,Subscription
+hello@onewallet.example,Order paid,Your order at Prime Diagnostics is confirmed. You paid ₹938 on 01/08/26.,transaction,938,01/08/26,Prime Diagnostics,Health
+no-reply@payquick.example,Cashback is waiting,"Get ₹1,300 cashback when you pay at Gadget Galaxy with PayQuick.",promotion,,,,
+hello@onewallet.example,You just paid with OneWallet,₹845 was deducted from your wallet balance on 18/11/26 for CITY HOSPITAL. Order number 179046.,transaction,845,18/11/26,CITY HOSPITAL,Health
+alerts@northbank.example,Transaction failed,"Your transaction of Rs.17,100 at Spice Route Kitchen was declined. No money was debited from your account.",other,,,,
+service@zipcard.example,Your card is on its way,"Your new ZipCard was sent on Aug 2, 2026. Tracking number 838594.",other,,,,
+no-reply@payquick.example,Bill due soon,"Hi, your Wellness Labs bill is here. Amount ₹553, due date Sep 17, 2026. Pay it in the app.",bill,553,"Sep 17, 2026",Wellness Labs,Health
+alerts@northbank.example,Debit alert on your account,"Rs.7,291 has been debited from your account XX4417 on 21-08-2026 towards PRIME DIAGNOSTICS. Not you? Call us now.",transaction,"7,291",21-08-2026,PRIME DIAGNOSTICS,Health
+alerts@northbank.example,Special debit card offer,"Spend with your debit card and get Rs.8,550 cashback at Mega Mart. Offer valid this month only.",promotion,,,,
+service@zipcard.example,Weekend deal,"This weekend, use your ZipCard at Urban Grocers and get a flat ₹4,650 off.",promotion,,,,
+hello@onewallet.example,Money is back in your wallet,We added ₹279 back to your wallet on 20-09-2026. Reason: refund by Trend Cart.,refund,279,20-09-2026,Trend Cart,Shopping
+no-reply@payquick.example,Paid to Biryani House,"Hi, ₹728.00 sent successfully. To: Biryani House. When: Nov 26, 2026. Thanks for using PayQuick.",transaction,728.00,"Nov 26, 2026",Biryani House,Food
+updates@crestbank.example,Card purchase confirmed,"Thank you for using Crest Bank. A purchase of INR 18,527.00 was made at Spice Route Kitchen on Aug 22, 2026 with card ending 8821.",transaction,"18,527.00","Aug 22, 2026",Spice Route Kitchen,Food
+service@zipcard.example,Your card is on its way,"Your new ZipCard was sent on Aug 28, 2026. Tracking number 593975.",other,,,,
+service@zipcard.example,Subscription renewed,"LOOM & THREAD renewed your plan and charged ₹16589 to your ZipCard on Sep 18, 2026.",transaction,16589,"Sep 18, 2026",LOOM & THREAD,Shopping
+updates@crestbank.example,Card purchase confirmed,"Thank you for using Crest Bank. A purchase of INR 30,288.00 was made at HEALTH FIRST on 27-09-2026 with card ending 8821.",transaction,"30,288.00",27-09-2026,HEALTH FIRST,Health
+hello@onewallet.example,You just paid with OneWallet,"₹17,204 was deducted from your wallet balance on 01/10/26 for Style Street. Order number 154944.",transaction,"17,204",01/10/26,Style Street,Shopping
+service@zipcard.example,International purchase,"Purchase approved. Merchant GADGET GALAXY, value ₹2,295, date Oct 2, 2026. Thank you for using ZipCard.",transaction,"2,295","Oct 2, 2026",GADGET GALAXY,Shopping
+service@zipcard.example,International purchase,"Purchase approved. Merchant ACTIVE GYM, value ₹2734.85, date Aug 17, 2026. Thank you for using ZipCard.",transaction,2734.85,"Aug 17, 2026",ACTIVE GYM,Health
+service@zipcard.example,Purchase declined,"A purchase of ₹19,400 at Daily Dairy was declined because of a wrong PIN. You have not been charged.",other,,,,
+updates@crestbank.example,Standing instruction executed,"As per your instruction, INR 740 was paid to Gadget Galaxy on 21 Sep 2026.",transaction,740,21 Sep 2026,Gadget Galaxy,Shopping
+hello@onewallet.example,You just paid with OneWallet,"₹9,903 was deducted from your wallet balance on Sep 23, 2026 for Game Zone Pro. Order number 839485.",transaction,"9,903","Sep 23, 2026",Game Zone Pro,Subscription
+alerts@northbank.example,Transaction alert,"Dear customer, your debit card XX4417 was used for Rs.814.00 at Fresh Basket on Nov 16, 2026. Available balance is shown in the app.",transaction,814.00,"Nov 16, 2026",Fresh Basket,Food
+service@zipcard.example,International purchase,"Purchase approved. Merchant Metro Cabs, value ₹191, date Nov 2, 2026. Thank you for using ZipCard.",transaction,191,"Nov 2, 2026",Metro Cabs,Travel
+no-reply@payquick.example,Refund update,"Kids Corner has refunded ₹2,129.00. We sent it to your bank on Dec 3, 2026.",refund,"2,129.00","Dec 3, 2026",Kids Corner,Shopping
+hello@onewallet.example,Wallet payment done,"Done! Daily Dairy got ₹6,443.00 from your wallet on 14/12/26.",transaction,"6,443.00",14/12/26,Daily Dairy,Food
+alerts@northbank.example,Payment due reminder,"Your RailEasy payment of Rs.28,686 is due on Nov 11, 2026. Please keep enough balance for auto debit.",bill,"28,686","Nov 11, 2026",RailEasy,Travel
+updates@crestbank.example,New login to your account,"We noticed a new login to your account on 25 Dec 2026. If this was you, no action is needed.",other,,,,
+updates@crestbank.example,Refund received,"Good news. A refund of INR 15,814.00 from CITY HOSPITAL was added to your account on 15 Aug 2026.",refund,"15,814.00",15 Aug 2026,CITY HOSPITAL,Health
+updates@crestbank.example,Payment could not be completed,"We could not process your payment of INR 7,750 to Urban Grocers. Your account was not charged.",other,,,,
+updates@crestbank.example,Dispute resolved,"Your dispute with SAFE LIFE INSURANCE is closed. We have returned INR 13,230.00 to you on 12 Aug 2026.",refund,"13,230.00",12 Aug 2026,SAFE LIFE INSURANCE,Bills
+service@zipcard.example,ZipCard used,"Your ZipCard ending 3302 was charged ₹9281.97 by CLOUDDRIVE on Nov 14, 2026.",transaction,9281.97,"Nov 14, 2026",CLOUDDRIVE,Subscription
+service@zipcard.example,International purchase,"Purchase approved. Merchant HOME NEST, value ₹121, date 08-08-2026. Thank you for using ZipCard.",transaction,121,08-08-2026,HOME NEST,Shopping
+alerts@northbank.example,Reversal processed,"The payment to Fresh Basket was reversed. Rs.604 was returned to your account on Aug 7, 2026.",refund,604,"Aug 7, 2026",Fresh Basket,Food
+updates@crestbank.example,Payment could not be completed,"We could not process your payment of INR 17,600 to Book Harbour. Your account was not charged.",other,,,,
+alerts@northbank.example,Upcoming auto debit,"Rs.8,370.00 will be debited on 18 Dec 2026 for Airport Parking. No action is needed.",bill,"8,370.00",18 Dec 2026,Airport Parking,Travel
+no-reply@payquick.example,Refund update,"Green Leaf Cafe has refunded ₹529. We sent it to your bank on Oct 13, 2026.",refund,529,"Oct 13, 2026",Green Leaf Cafe,Food
+hello@onewallet.example,Order paid,"Your order at City Power is confirmed. You paid ₹4434 on Nov 27, 2026.",transaction,4434,"Nov 27, 2026",City Power,Bills
+alerts@northbank.example,Transaction failed,"Your transaction of Rs.1,600 at Daily Dairy was declined. No money was debited from your account.",other,,,,
+updates@crestbank.example,Bill payment pending,"You have not paid City Power yet. INR 692.00 is payable before Dec 18, 2026.",bill,692.00,"Dec 18, 2026",City Power,Bills
+updates@crestbank.example,Festival savings,"Shop at Loom & Thread with your Crest card and save up to INR 13,350 on your purchase.",promotion,,,,
+alerts@northbank.example,Transaction failed,"Your transaction of Rs.9,650 at Green Leaf Cafe was declined. No money was debited from your account.",other,,,,
+service@zipcard.example,Cancelled order,Your order with Dish Connect was cancelled. ₹5237.13 was put back on your card on 02/09/26.,refund,5237.13,02/09/26,Dish Connect,Bills
+service@zipcard.example,ZipCard payment reminder,"Reminder: ₹9,374 for AIRPORT PARKING must be paid by Dec 2, 2026. Ignore this if you have already paid.",bill,"9,374","Dec 2, 2026",AIRPORT PARKING,Travel
+alerts@northbank.example,Special debit card offer,"Spend with your debit card and get Rs.1,000 cashback at Book Harbour. Offer valid this month only.",promotion,,,,
+updates@crestbank.example,Standing instruction executed,"As per your instruction, INR 19684 was paid to Noodle Bar on 19/08/26.",transaction,19684,19/08/26,Noodle Bar,Food
+alerts@northbank.example,Debit alert on your account,"Rs.1,783.00 has been debited from your account XX4417 on Nov 14, 2026 towards PIZZA CORNER. Not you? Call us now.",transaction,"1,783.00","Nov 14, 2026",PIZZA CORNER,Food
+updates@crestbank.example,Upgrade to our premium card,"Earn INR 5,900 in rewards when you spend with the new premium card. No joining fee for selected customers.",promotion,,,,
+updates@crestbank.example,Standing instruction executed,"As per your instruction, INR 7887.67 was paid to CloudDrive on 13/08/26.",transaction,7887.67,13/08/26,CloudDrive,Subscription
+updates@crestbank.example,Payment could not be completed,"We could not process your payment of INR 9,550 to Kids Corner. Your account was not charged.",other,,,,
+alerts@northbank.example,Money sent from your account,You have transferred Rs.6482.22 to TRIP PLANNER on 10/10/26. Reference number 425301.,transaction,6482.22,10/10/26,TRIP PLANNER,Travel
+updates@crestbank.example,Your statement is ready,Your bill for Movie Club has been generated. Total due: INR 21519. Pay by 27/10/26 to avoid late fees.,bill,21519,27/10/26,Movie Club,Subscription
+service@zipcard.example,Your plan renews soon,Your STREAMAPP plan will renew on 28/11/26. You will be charged ₹776.00.,bill,776.00,28/11/26,STREAMAPP,Subscription
+alerts@northbank.example,Transaction alert,"Dear customer, your debit card XX4417 was used for Rs.24908.21 at NOODLE BAR on Aug 4, 2026. Available balance is shown in the app.",transaction,24908.21,"Aug 4, 2026",NOODLE BAR,Food
+service@zipcard.example,ZipCard used,Your ZipCard ending 3302 was charged ₹471 by AIRPORT PARKING on 03-11-2026.,transaction,471,03-11-2026,AIRPORT PARKING,Travel
+service@zipcard.example,Cancelled order,"Your order with TuneBox was cancelled. ₹791.00 was put back on your card on Aug 23, 2026.",refund,791.00,"Aug 23, 2026",TuneBox,Subscription
+no-reply@payquick.example,Payment failed,"Your payment of ₹17,100 to Urban Grocers did not go through. Any amount deducted will come back to you.",other,,,,
+no-reply@payquick.example,You have a new reward,"Pay your friends and win up to ₹8,600. Open PayQuick to claim your scratch card.",promotion,,,,
+no-reply@payquick.example,Payment successful,"You paid ₹344.57 to AIRPORT PARKING on Oct 15, 2026 using UPI. UPI reference: 940181.",transaction,344.57,"Oct 15, 2026",AIRPORT PARKING,Travel
+service@zipcard.example,Your plan renews soon,"Your KIDS CORNER plan will renew on 22-10-2026. You will be charged ₹29,331.00.",bill,"29,331.00",22-10-2026,KIDS CORNER,Shopping
+alerts@northbank.example,Upcoming auto debit,Rs.279 will be debited on 17 Oct 2026 for AUDIO READS. No action is needed.,bill,279,17 Oct 2026,AUDIO READS,Subscription
+hello@onewallet.example,Wallet payment done,"Done! Bike Rentals got ₹36,371 from your wallet on Nov 7, 2026.",transaction,"36,371","Nov 7, 2026",Bike Rentals,Travel
+service@zipcard.example,Weekend deal,"This weekend, use your ZipCard at Green Leaf Cafe and get a flat ₹7,550 off.",promotion,,,,
+no-reply@payquick.example,Payment request,Home Nest has requested ₹464.20 from you. Pay before 20-08-2026.,bill,464.20,20-08-2026,Home Nest,Shopping
+service@zipcard.example,Your plan renews soon,Your Hill View Hotel plan will renew on 26-11-2026. You will be charged ₹9460.54.,bill,9460.54,26-11-2026,Hill View Hotel,Travel
+service@zipcard.example,ZipCard payment reminder,"Reminder: ₹8,786 for Loom & Thread must be paid by 06-11-2026. Ignore this if you have already paid.",bill,"8,786",06-11-2026,Loom & Thread,Shopping
+no-reply@payquick.example,Receipt from PayQuick,"Receipt. Paid to Trend Cart. Total ₹7,797.00. Paid on 08-11-2026. Order 979940.",transaction,"7,797.00",08-11-2026,Trend Cart,Shopping
+hello@onewallet.example,You just paid with OneWallet,₹602 was deducted from your wallet balance on 13 Sep 2026 for Trend Cart. Order number 546173.,transaction,602,13 Sep 2026,Trend Cart,Shopping
+service@zipcard.example,ZipCard payment reminder,"Reminder: ₹36091 for CLEAN CITY SERVICES must be paid by Sep 24, 2026. Ignore this if you have already paid.",bill,36091,"Sep 24, 2026",CLEAN CITY SERVICES,Bills
+hello@onewallet.example,Autopay scheduled,"Autopay is set for EYE CARE CLINIC. ₹927.00 will leave your wallet on Nov 27, 2026.",bill,927.00,"Nov 27, 2026",EYE CARE CLINIC,Health
+updates@crestbank.example,Card purchase confirmed,Thank you for using Crest Bank. A purchase of INR 26733.11 was made at Home Nest on 10/12/26 with card ending 8821.,transaction,26733.11,10/12/26,Home Nest,Shopping
+service@zipcard.example,Purchase declined,"A purchase of ₹10,800 at Noodle Bar was declined because of a wrong PIN. You have not been charged.",other,,,,
+service@zipcard.example,Your plan renews soon,Your Bike Rentals plan will renew on 26/08/26. You will be charged ₹1852.,bill,1852,26/08/26,Bike Rentals,Travel
+no-reply@payquick.example,Receipt from PayQuick,"Receipt. Paid to Prime Diagnostics. Total ₹26151. Paid on Sep 9, 2026. Order 478221.",transaction,26151,"Sep 9, 2026",Prime Diagnostics,Health
+updates@crestbank.example,Payment could not be completed,"We could not process your payment of INR 2,750 to Shoe Planet. Your account was not charged.",other,,,,
+no-reply@payquick.example,Cashback is waiting,"Get ₹7,900 cashback when you pay at Home Nest with PayQuick.",promotion,,,,
+service@zipcard.example,Weekend deal,"This weekend, use your ZipCard at Gadget Galaxy and get a flat ₹5,600 off.",promotion,,,,
+updates@crestbank.example,Your statement is ready,"Your bill for SOCIETY MAINTENANCE has been generated. Total due: INR 475.36. Pay by Aug 27, 2026 to avoid late fees.",bill,475.36,"Aug 27, 2026",SOCIETY MAINTENANCE,Bills
+updates@crestbank.example,Your statement is ready,"Your bill for Code Academy has been generated. Total due: INR 4985.97. Pay by Aug 19, 2026 to avoid late fees.",bill,4985.97,"Aug 19, 2026",Code Academy,Subscription
+hello@onewallet.example,Wallet payment done,"Done! FitPass got ₹8,744 from your wallet on Aug 4, 2026.",transaction,"8,744","Aug 4, 2026",FitPass,Subscription
+updates@crestbank.example,Upgrade to our premium card,"Earn INR 5,300 in rewards when you spend with the new premium card. No joining fee for selected customers.",promotion,,,,
+service@zipcard.example,ZipCard used,Your ZipCard ending 3302 was charged ₹107.26 by GoBus Travels on 18 Sep 2026.,transaction,107.26,18 Sep 2026,GoBus Travels,Travel
+hello@onewallet.example,Complete your KYC,Your wallet KYC will expire on 26-10-2026. Update your documents in the app.,other,,,,
+no-reply@payquick.example,Your weekly security tip,"Never share your UPI PIN. PayQuick will not ask you for it. Read our tips from Nov 17, 2026.",other,,,,
+alerts@northbank.example,Payment due reminder,"Your HEALTH FIRST payment of Rs.30,926 is due on 11/12/26. Please keep enough balance for auto debit.",bill,"30,926",11/12/26,HEALTH FIRST,Health
+no-reply@payquick.example,Paid to CITY HOSPITAL,"Hi, ₹776 sent successfully. To: CITY HOSPITAL. When: 04-12-2026. Thanks for using PayQuick.",transaction,776,04-12-2026,CITY HOSPITAL,Health
+service@zipcard.example,Convert your spends to EMI,"Turn purchases above ₹4,800 into easy EMIs. Low interest for a limited time.",promotion,,,,
+service@zipcard.example,Credit on your ZipCard,WELLNESS LABS issued a credit of ₹8605 to your ZipCard on 22/08/26. It will show in your next statement.,refund,8605,22/08/26,WELLNESS LABS,Health
+no-reply@payquick.example,Your weekly security tip,"Never share your UPI PIN. PayQuick will not ask you for it. Read our tips from Nov 28, 2026.",other,,,,
+updates@crestbank.example,Festival savings,"Shop at Biryani House with your Crest card and save up to INR 9,950 on your purchase.",promotion,,,,
+no-reply@payquick.example,Receipt from PayQuick,"Receipt. Paid to Style Street. Total ₹3,938. Paid on 09-09-2026. Order 309267.",transaction,"3,938",09-09-2026,Style Street,Shopping
+service@zipcard.example,ZipCard payment reminder,"Reminder: ₹16,764.00 for Photo Vault must be paid by 27/10/26. Ignore this if you have already paid.",bill,"16,764.00",27/10/26,Photo Vault,Subscription
+no-reply@payquick.example,Receipt from PayQuick,Receipt. Paid to Mega Mart. Total ₹21353.31. Paid on 10/09/26. Order 110048.,transaction,21353.31,10/09/26,Mega Mart,Shopping
+updates@crestbank.example,Refund received,Good news. A refund of INR 243 from TuneBox was added to your account on 7 Nov 2026.,refund,243,7 Nov 2026,TuneBox,Subscription
+hello@onewallet.example,Complete your KYC,Your wallet KYC will expire on 16/08/26. Update your documents in the app.,other,,,,
+hello@onewallet.example,Order paid,"Your order at Trend Cart is confirmed. You paid ₹9171 on Dec 13, 2026.",transaction,9171,"Dec 13, 2026",Trend Cart,Shopping
+hello@onewallet.example,Money is back in your wallet,"We added ₹15,564 back to your wallet on 21-11-2026. Reason: refund by Safe Life Insurance.",refund,"15,564",21-11-2026,Safe Life Insurance,Bills
+hello@onewallet.example,Return accepted,Shoe Planet accepted your return. ₹921 reached your wallet on 25 Aug 2026.,refund,921,25 Aug 2026,Shoe Planet,Shopping
+updates@crestbank.example,Payment could not be completed,"We could not process your payment of INR 2,350 to Pizza Corner. Your account was not charged.",other,,,,
+alerts@northbank.example,A loan made for you,"You are pre-approved for a personal loan of up to Rs.11,500. Apply today and get the money in your account.",promotion,,,,
+hello@onewallet.example,Autopay scheduled,"Autopay is set for DISH CONNECT. ₹3,539.00 will leave your wallet on Aug 15, 2026.",bill,"3,539.00","Aug 15, 2026",DISH CONNECT,Bills
+hello@onewallet.example,Big sale starts now,"The Style Street sale is live. Pay with OneWallet and save ₹17,550.",promotion,,,,
+alerts@northbank.example,Debit alert on your account,Rs.703.00 has been debited from your account XX4417 on 08/10/26 towards MEDIQUICK. Not you? Call us now.,transaction,703.00,08/10/26,MEDIQUICK,Health
+alerts@northbank.example,Transaction alert,"Dear customer, your debit card XX4417 was used for Rs.1725 at SHOE PLANET on 1 Aug 2026. Available balance is shown in the app.",transaction,1725,1 Aug 2026,SHOE PLANET,Shopping
+updates@crestbank.example,Upgrade to our premium card,"Earn INR 11,150 in rewards when you spend with the new premium card. No joining fee for selected customers.",promotion,,,,
+updates@crestbank.example,Payment could not be completed,"We could not process your payment of INR 9,000 to QK Retail. Your account was not charged.",other,,,,
+alerts@northbank.example,Transaction alert,"Dear customer, your debit card XX4417 was used for Rs.34,962.00 at Trip Planner on Dec 15, 2026. Available balance is shown in the app.",transaction,"34,962.00","Dec 15, 2026",Trip Planner,Travel
+hello@onewallet.example,Return accepted,Movie Club accepted your return. ₹29801.76 reached your wallet on 19-08-2026.,refund,29801.76,19-08-2026,Movie Club,Subscription
+alerts@northbank.example,Special debit card offer,"Spend with your debit card and get Rs.4,750 cashback at Fresh Basket. Offer valid this month only.",promotion,,,,
+alerts@northbank.example,Amount credited back,"Rs.5,529.00 has been credited to your account XX4417 on 07/09/26 as a refund from City Hospital.",refund,"5,529.00",07/09/26,City Hospital,Health
+hello@onewallet.example,Big sale starts now,"The Kids Corner sale is live. Pay with OneWallet and save ₹18,350.",promotion,,,,
+no-reply@payquick.example,Refund update,"City Fuel Station has refunded ₹272.26. We sent it to your bank on Nov 21, 2026.",refund,272.26,"Nov 21, 2026",City Fuel Station,Travel
+no-reply@payquick.example,Payment request,"RailEasy has requested ₹8,258.00 from you. Pay before Oct 28, 2026.",bill,"8,258.00","Oct 28, 2026",RailEasy,Travel
+hello@onewallet.example,Money is back in your wallet,"We added ₹24,781.00 back to your wallet on 25/12/26. Reason: refund by EYE CARE CLINIC.",refund,"24,781.00",25/12/26,EYE CARE CLINIC,Health
+service@zipcard.example,Subscription renewed,Bike Rentals renewed your plan and charged ₹37189.22 to your ZipCard on 20 Nov 2026.,transaction,37189.22,20 Nov 2026,Bike Rentals,Travel
+alerts@northbank.example,A loan made for you,"You are pre-approved for a personal loan of up to Rs.3,900. Apply today and get the money in your account.",promotion,,,,
+no-reply@payquick.example,Paid to Gadget Galaxy,"Hi, ₹593 sent successfully. To: Gadget Galaxy. When: Sep 5, 2026. Thanks for using PayQuick.",transaction,593,"Sep 5, 2026",Gadget Galaxy,Shopping
+alerts@northbank.example,Payment due reminder,"Your Health First payment of Rs.5,308 is due on 17 Dec 2026. Please keep enough balance for auto debit.",bill,"5,308",17 Dec 2026,Health First,Health
+service@zipcard.example,Your card is on its way,Your new ZipCard was sent on 10-12-2026. Tracking number 638828.,other,,,,
+hello@onewallet.example,Add money and earn,"Add money to your wallet today and get ₹13,050 extra. Use code WALLET683165.",promotion,,,,
+service@zipcard.example,Purchase declined,"A purchase of ₹13,700 at Urban Grocers was declined because of a wrong PIN. You have not been charged.",other,,,,
+updates@crestbank.example,Dispute resolved,Your dispute with Loom & Thread is closed. We have returned INR 37918 to you on 28-08-2026.,refund,37918,28-08-2026,Loom & Thread,Shopping
+updates@crestbank.example,Dispute resolved,Your dispute with FiberNet Broadband is closed. We have returned INR 361 to you on 02/08/26.,refund,361,02/08/26,FiberNet Broadband,Bills
+alerts@northbank.example,A loan made for you,"You are pre-approved for a personal loan of up to Rs.1,400. Apply today and get the money in your account.",promotion,,,,
+no-reply@payquick.example,Paid to Eye Care Clinic,"Hi, ₹2,388 sent successfully. To: Eye Care Clinic. When: 10/08/26. Thanks for using PayQuick.",transaction,"2,388",10/08/26,Eye Care Clinic,Health
+alerts@northbank.example,Transaction failed,"Your transaction of Rs.6,750 at Shoe Planet was declined. No money was debited from your account.",other,,,,
+alerts@northbank.example,Reversal processed,"The payment to Chai Point Express was reversed. Rs.7,857 was returned to your account on Sep 11, 2026.",refund,"7,857","Sep 11, 2026",Chai Point Express,Food
