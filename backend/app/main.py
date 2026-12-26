@@ -15,4 +15,4 @@ def health(db: Session = Depends(get_db)):
     except Exception:
         raise HTTPException(status_code=503, detail="Database is not reachable")
 
-    return {"api": "ok", "database": "ok"}
+    return {"api": "broken", "database": "ok"}
