@@ -12,6 +12,11 @@ async function sendRequest(url: string, options: RequestInit) {
     throw new Error(SERVER_ERROR);
   }
 
+   // 204 means it worked, but there is nothing to read
+  if (response.status === 204) {
+    return null
+  }
+
   const data = await response.json();
 
   if (response.status === 401) {
@@ -100,4 +105,44 @@ export function updateTransaction(id: number, changes: object) {
     headers: getHeaders(),
     body: JSON.stringify(changes),
   });
+}
+
+
+export type GmailStatus = {
+  connected: boolean
+  gmail_address: string | null
+  months: number | null
+  last_synced_at: string | null
+}
+
+export function getGmailStatus(): Promise<GmailStatus> {
+  return sendRequest('/api/gmail', { headers: getHeaders() })
+}
+
+export function getConnectUrl(months: number): Promise<{ url: string }> {
+  return sendRequest('/api/gmail/connect-url', {
+    method: 'POST',
+    headers: getHeaders(),
+    body: JSON.stringify({ months }),
+  })
+}
+
+export function connectGmail(code: string, state: string): Promise<GmailStatus> {
+  return sendRequest('/api/gmail/connect', {
+    method: 'POST',
+    headers: getHeaders(),
+    body: JSON.stringify({ code, state }),
+  })
+}
+
+export function updateMonths(months: number): Promise<GmailStatus> {
+  return sendRequest('/api/gmail', {
+    method: 'PATCH',
+    headers: getHeaders(),
+    body: JSON.stringify({ months }),
+  })
+}
+
+export function disconnectGmail() {
+  return sendRequest('/api/gmail', { method: 'DELETE', headers: getHeaders() })
 }

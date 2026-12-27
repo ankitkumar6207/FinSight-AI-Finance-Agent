@@ -1,0 +1,151 @@
+import { useCallback, useEffect, useState } from 'react'
+import { useNavigate } from 'react-router'
+import { disconnectGmail, getConnectUrl, getGmailStatus, updateMonths, type GmailStatus } from '../api'
+import Sidebar from '../components/Sidebar'
+
+const monthOptions = [
+  { value: 1, label: '1 month' },
+  { value: 3, label: '3 months' },
+  { value: 6, label: '6 months' },
+  { value: 12, label: '1 year' },
+]
+
+function Settings() {
+  const [gmail, setGmail] = useState<GmailStatus | null>(null)
+  const [months, setMonths] = useState(1)
+  const [message, setMessage] = useState('')
+  const [error, setError] = useState('')
+  const navigate = useNavigate()
+
+  const showError = useCallback((err: Error) => {
+    if (localStorage.getItem('token')) {
+      setError(err.message)
+    } else {
+      navigate('/login')
+    }
+  }, [navigate])
+
+  useEffect(() => {
+    getGmailStatus()
+      .then((status) => {
+        setGmail(status)
+        setMonths(status.months ?? 1)
+      })
+      .catch(showError)
+  }, [showError])
+
+  async function handleConnect() {
+    setError('')
+    try {
+      const { url } = await getConnectUrl(months)
+      window.location.assign(url)
+    } catch (err) {
+      showError(err as Error)
+    }
+  }
+
+  async function handleMonthsChange(value: number) {
+    setMonths(value)
+    setMessage('')
+    setError('')
+
+    // Before connecting, there is nothing to save yet
+    if (!gmail?.connected) return
+
+    try {
+      setGmail(await updateMonths(value))
+      setMessage('Saved.')
+    } catch (err) {
+      showError(err as Error)
+    }
+  }
+
+  async function handleDisconnect() {
+    if (!window.confirm('Disconnect Gmail? Your saved transactions will stay.')) return
+    setMessage('')
+    setError('')
+
+    try {
+      await disconnectGmail()
+      setGmail(await getGmailStatus())
+      setMonths(1)
+    } catch (err) {
+      showError(err as Error)
+    }
+  }
+
+  return (
+    <div className="min-h-screen bg-slate-100 md:flex">
+      <Sidebar />
+
+      <main className="min-w-0 flex-1 p-6 md:p-10">
+        <h1 className="text-3xl font-bold text-slate-900">Settings</h1>
+
+        <section className="mt-6 max-w-2xl rounded-xl bg-white p-6 shadow-sm">
+          <h2 className="text-xl font-semibold text-slate-900">Gmail</h2>
+          <p className="mt-2 text-slate-600">
+            FinSight reads only emails that look financial. It can't send or delete anything.
+          </p>
+
+          {!gmail && !error && <p className="mt-6">Loading...</p>}
+
+          {gmail && (
+            <>
+              {gmail.connected && (
+                <div className="mt-6">
+                  <p className="font-semibold text-green-800">Connected: {gmail.gmail_address}</p>
+                  <p className="mt-1 text-slate-600">
+                    Last synced:{' '}
+                    {gmail.last_synced_at ? new Date(gmail.last_synced_at).toLocaleString('en-IN') : 'Not yet'}
+                  </p>
+                </div>
+              )}
+
+              <label htmlFor="months" className="mt-6 block font-medium">
+                How far back should we read?
+              </label>
+              <select
+                id="months"
+                value={months}
+                onChange={(e) => handleMonthsChange(Number(e.target.value))}
+                className="mt-1 rounded-lg border border-slate-400 px-3 py-2"
+              >
+                {monthOptions.map((option) => (
+                  <option key={option.value} value={option.value}>{option.label}</option>
+                ))}
+              </select>
+
+              <div className="mt-6">
+                {gmail.connected ? (
+                  <button
+                    onClick={handleDisconnect}
+                    className="rounded-lg border border-red-700 px-5 py-2 font-semibold text-red-700 hover:bg-red-50"
+                  >
+                    Disconnect
+                  </button>
+                ) : (
+                  <>
+                    <button
+                      onClick={handleConnect}
+                      className="rounded-lg bg-blue-700 px-5 py-2 font-semibold text-white hover:bg-blue-800"
+                    >
+                      Connect Gmail
+                    </button>
+                    <p className="mt-3 text-sm text-slate-600">
+                      FinSight is in testing. Ask us to add your Gmail before connecting.
+                    </p>
+                  </>
+                )}
+              </div>
+            </>
+          )}
+
+          {message && <p role="status" className="mt-4 text-slate-800">{message}</p>}
+          {error && <p role="alert" className="mt-4 text-red-700">{error}</p>}
+        </section>
+      </main>
+    </div>
+  )
+}
+
+export default Settings
