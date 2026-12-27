@@ -51,3 +51,14 @@ class MerchantCategory(Base):
     merchant = Column(String(200), nullable=False)
     category = Column(String(50), nullable=False)
     chosen_by = Column(String(20), nullable=False)
+
+class GmailAccount(Base):
+    __tablename__ = "gmail_accounts"
+
+    id = Column(Integer, primary_key=True)
+    user_id = Column(ForeignKey("users.id", ondelete="CASCADE"), unique=True, nullable=False)
+    gmail_address = Column(String(320), nullable=False)
+    encrypted_token = Column(String(2000), nullable=False)
+    months = Column(Integer, nullable=False)
+    last_synced_at = Column(DateTime(timezone=True), nullable=True)
+    created_at = Column(DateTime(timezone=True), server_default=func.now(), nullable=False)

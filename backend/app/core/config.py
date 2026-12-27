@@ -10,6 +10,9 @@ class Settings(BaseSettings):
     jwt_secret_key: str
     token_expire_minutes: int = 60
     google_client_id: str
+    google_client_secret: str = ""
+    encryption_key: str = ""
+    frontend_url: str = "http://localhost:5173"
     gemini_api_key: str = ""
     model_config = {"env_file": "../.env", "extra": "ignore"}
 
