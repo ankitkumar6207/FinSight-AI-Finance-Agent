@@ -3,8 +3,11 @@ import { NavLink, useNavigate } from 'react-router'
 const pages = [
   { name: 'Overview', path: '/dashboard' },
   { name: 'Transactions', path: '/transactions' },
+  { name: 'Settings', path: '/settings' },
 ]
-const comingSoon = ['AI Investigator', 'Subscriptions', 'Documents', 'Settings']
+const comingSoon = ['AI Investigator', 'Subscriptions', 'Documents']
+
+
 function Sidebar() {
   const navigate = useNavigate()
 
