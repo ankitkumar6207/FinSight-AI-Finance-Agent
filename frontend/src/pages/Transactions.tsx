@@ -96,7 +96,7 @@ function Transactions() {
         </form>
 
         <div className="relative mt-6 overflow-x-auto rounded-xl bg-white shadow-sm">
-          <table className="w-full min-w-[720px] text-left">
+          <table className="w-full min-w-180 text-left">
             <thead className="text-slate-600">
               <tr>
                 <th className="p-3">Date</th>

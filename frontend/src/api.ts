@@ -146,3 +146,14 @@ export function updateMonths(months: number): Promise<GmailStatus> {
 export function disconnectGmail() {
   return sendRequest('/api/gmail', { method: 'DELETE', headers: getHeaders() })
 }
+
+export type SyncResult = {
+  read: number
+  saved: number
+  needs_review: number
+  remaining: number
+}
+
+export function syncGmail(): Promise<SyncResult> {
+  return sendRequest('/api/gmail/sync', { method: 'POST', headers: getHeaders() })
+}

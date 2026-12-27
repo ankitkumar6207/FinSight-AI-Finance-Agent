@@ -29,3 +29,9 @@ class GmailStatus(BaseModel):
     gmail_address: str | None = None
     months: int | None = None
     last_synced_at: datetime | None = None
+
+class SyncResult(BaseModel):
+    read: int
+    saved: int
+    needs_review: int
+    remaining: int

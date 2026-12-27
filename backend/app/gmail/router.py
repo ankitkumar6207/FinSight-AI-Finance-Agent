@@ -2,6 +2,7 @@ import requests
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
+
 from app.auth.dependencies import get_current_user
 from app.core.encryption import decrypt, encrypt
 from app.db.models import GmailAccount, User
@@ -13,6 +14,7 @@ from app.gmail.google import (
     get_gmail_address,
     get_tokens,
     read_state,
+    get_access_token,
 )
 from app.gmail.schemas import (
     ConnectRequest,
@@ -20,7 +22,10 @@ from app.gmail.schemas import (
     ConnectUrlResponse,
     GmailStatus,
     MonthsUpdate,
+    SyncResult,
 )
+from cryptography.fernet import InvalidToken
+from app.gmail.sync import sync_emails
 
 router = APIRouter(prefix="/gmail", tags=["gmail"])
 
@@ -119,3 +124,22 @@ def disconnect(user: User = Depends(get_current_user), db: Session = Depends(get
 
     db.delete(account)
     db.commit()
+
+@router.post("/sync", response_model=SyncResult)
+def sync(user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    account = get_account_or_404(db, user)
+
+    try:
+        access_token = get_access_token(decrypt(account.encrypted_token))
+    except (InvalidToken, requests.HTTPError) as error:
+        print(f"Google error: {type(error).__name__}")
+        raise HTTPException(status_code=400, detail="Please disconnect and connect Gmail again")
+    except requests.RequestException:
+        raise HTTPException(status_code=400, detail="Can't reach Google. Please try again.")
+
+    try:
+        return sync_emails(db, account, access_token)
+    except requests.RequestException as error:
+        # Emails read so far are already saved
+        print(f"Gmail error: {type(error).__name__}")
+        raise HTTPException(status_code=400, detail="Gmail stopped responding. Please sync again.")
