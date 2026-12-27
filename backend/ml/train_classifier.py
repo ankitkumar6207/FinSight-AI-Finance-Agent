@@ -1,5 +1,7 @@
 import sys
 from pathlib import Path
+import joblib
+import pandas as pd
 
 import pandas as pd
 from sklearn.feature_extraction.text import TfidfVectorizer
@@ -7,6 +9,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import make_pipeline
 
 DATA_FILE = Path(__file__).parent / "data" / "emails.csv"
+MODEL_FILE = Path(__file__).parent / "models" / "classifier.joblib"
 
 EXAMPLES = [
     "Rs.850 was debited from your account at Blue Cafe on 5 Jan 2027",
@@ -60,6 +63,10 @@ def main():
     # Now learn from all the emails
     model = create_model()
     model.fit(emails["text"], emails["label"])
+
+    MODEL_FILE.parent.mkdir(exist_ok=True)
+    joblib.dump(model, MODEL_FILE)
+    print(f"\nSaved in {MODEL_FILE}")
 
     print("\nWords it learned:")
     show_learned_words(model)

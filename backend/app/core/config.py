@@ -10,7 +10,7 @@ class Settings(BaseSettings):
     jwt_secret_key: str
     token_expire_minutes: int = 60
     google_client_id: str
-
+    gemini_api_key: str = ""
     model_config = {"env_file": "../.env", "extra": "ignore"}
 
 
