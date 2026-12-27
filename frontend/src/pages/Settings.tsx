@@ -1,6 +1,14 @@
 import { useCallback, useEffect, useState } from 'react'
-import { useNavigate } from 'react-router'
-import { disconnectGmail, getConnectUrl, getGmailStatus, updateMonths, type GmailStatus } from '../api'
+import { Link, useNavigate } from 'react-router'
+import {
+  disconnectGmail,
+  getConnectUrl,
+  getGmailStatus,
+  syncGmail,
+  updateMonths,
+  type GmailStatus,
+  type SyncResult,
+} from '../api'
 import Sidebar from '../components/Sidebar'
 
 const monthOptions = [
@@ -10,11 +18,21 @@ const monthOptions = [
   { value: 12, label: '1 year' },
 ]
 
+function describeResult(result: SyncResult) {
+  if (result.read === 0) return 'No new emails.'
+
+  let text = `${result.read} emails read. ${result.saved} payments saved`
+  if (result.needs_review > 0) text += `, ${result.needs_review} need your review`
+  if (result.remaining > 0) text += `. ${result.remaining} are left, so click Sync now again`
+  return `${text}.`
+}
+
 function Settings() {
   const [gmail, setGmail] = useState<GmailStatus | null>(null)
   const [months, setMonths] = useState(1)
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
+  const [syncing, setSyncing] = useState(false)
   const navigate = useNavigate()
 
   const showError = useCallback((err: Error) => {
@@ -58,6 +76,21 @@ function Settings() {
     } catch (err) {
       showError(err as Error)
     }
+  }
+
+  async function handleSync() {
+    setMessage('')
+    setError('')
+    setSyncing(true)
+
+    try {
+      setMessage(describeResult(await syncGmail()))
+      setGmail(await getGmailStatus())
+    } catch (err) {
+      showError(err as Error)
+    }
+
+    setSyncing(false)
   }
 
   async function handleDisconnect() {
@@ -117,12 +150,22 @@ function Settings() {
 
               <div className="mt-6">
                 {gmail.connected ? (
-                  <button
-                    onClick={handleDisconnect}
-                    className="rounded-lg border border-red-700 px-5 py-2 font-semibold text-red-700 hover:bg-red-50"
-                  >
-                    Disconnect
-                  </button>
+                  <div className="flex flex-wrap gap-3">
+                    <button
+                      onClick={handleSync}
+                      disabled={syncing}
+                      className="rounded-lg bg-blue-700 px-5 py-2 font-semibold text-white hover:bg-blue-800 disabled:bg-slate-500"
+                    >
+                      {syncing ? 'Reading your emails...' : 'Sync now'}
+                    </button>
+                    <button
+                      onClick={handleDisconnect}
+                      disabled={syncing}
+                      className="rounded-lg border border-red-700 px-5 py-2 font-semibold text-red-700 hover:bg-red-50 disabled:opacity-50"
+                    >
+                      Disconnect
+                    </button>
+                  </div>
                 ) : (
                   <>
                     <button
@@ -140,7 +183,11 @@ function Settings() {
             </>
           )}
 
-          {message && <p role="status" className="mt-4 text-slate-800">{message}</p>}
+          {message && (
+            <p role="status" className="mt-4 text-slate-800">
+              {message} <Link to="/transactions" className="text-blue-700 underline">View transactions</Link>
+            </p>
+          )}
           {error && <p role="alert" className="mt-4 text-red-700">{error}</p>}
         </section>
       </main>
