@@ -1,4 +1,15 @@
-from sqlalchemy import Column, DateTime, Integer, String, func
+from sqlalchemy import (
+    Boolean,
+    Column,
+    Date,
+    DateTime,
+    ForeignKey,
+    Integer,
+    Numeric,
+    String,
+    UniqueConstraint,
+    func,
+)
 from sqlalchemy.orm import declarative_base
 
 Base = declarative_base()
@@ -13,3 +24,30 @@ class User(Base):
     hashed_password = Column(String(255), nullable=True)
     google_id = Column(String(255), unique=True, nullable=True)
     created_at = Column(DateTime(timezone=True), server_default=func.now(), nullable=False)
+
+class Transaction(Base):
+    __tablename__ = "transactions"
+    __table_args__ = (UniqueConstraint("user_id", "email_hash"),)
+
+    id = Column(Integer, primary_key=True)
+    user_id = Column(ForeignKey("users.id", ondelete="CASCADE"), index=True, nullable=False)
+    type = Column(String(20), nullable=False)
+    amount = Column(Numeric(12, 2), nullable=True)
+    transaction_date = Column(Date, nullable=True)
+    merchant = Column(String(200), nullable=True)
+    category = Column(String(50), nullable=False)
+    read_by = Column(String(20), nullable=False)
+    needs_review = Column(Boolean, nullable=False)
+    email_hash = Column(String(64), nullable=False)
+    created_at = Column(DateTime(timezone=True), server_default=func.now(), nullable=False)
+
+
+class MerchantCategory(Base):
+    __tablename__ = "merchant_categories"
+    __table_args__ = (UniqueConstraint("user_id", "merchant"),)
+
+    id = Column(Integer, primary_key=True)
+    user_id = Column(ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
+    merchant = Column(String(200), nullable=False)
+    category = Column(String(50), nullable=False)
+    chosen_by = Column(String(20), nullable=False)
