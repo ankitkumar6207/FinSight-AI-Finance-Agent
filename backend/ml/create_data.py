@@ -7,7 +7,7 @@ random.seed(42)
 OUTPUT_FILE = Path(__file__).parent / "data" / "emails.csv"
 
 # How many emails we want of each type
-COUNTS = {"transaction": 180, "refund": 80, "bill": 80, "promotion": 80, "other": 80}
+COUNTS = {"transaction": 360, "refund": 160, "bill": 160, "promotion": 160, "other": 160}
 
 # Made-up shop names, grouped by category
 MERCHANTS = {
@@ -91,6 +91,73 @@ TEMPLATES = {
         ("promotion", "Big sale starts now", "The {shop} sale is live. Pay with OneWallet and save ₹{offer}."),
         ("other", "Complete your KYC", "Your wallet KYC will expire on {day}. Update your documents in the app."),
         ("other", "We received your complaint", "We are looking into your complaint number {number} about a payment of ₹{offer}. We will reply soon."),
+    ],
+
+    # Senders added in Step 4B, to teach the model more writing styles
+    "alerts@unitybank.example": [
+        ("transaction", "Txn alert", "Txn alert: INR {amount} spent at {merchant} on {date} from a/c ending 9054."),
+        ("transaction", "Account debited", "Your a/c ending 9054 is debited by INR {amount} on {date}. Info: {merchant}."),
+        ("transaction", "Card swipe alert", "Card swiped at {merchant} for INR {amount} on {date}. Call us if this was not you."),
+        ("refund", "Refund initiated", "Refund of INR {amount} by {merchant} was initiated and credited to a/c ending 9054 on {date}."),
+        ("refund", "Amount returned", "Amount returned to source account: INR {amount}. From: {merchant}. Date: {date}."),
+        ("bill", "Amount payable", "INR {amount} is payable to {merchant}. Due date is {date}. Late payment may attract charges."),
+        ("bill", "Scheduled payment", "A payment of INR {amount} to {merchant} is scheduled for {date}. Keep your account funded."),
+        ("promotion", "Low interest loan for you", "Get a home loan at a low interest rate. Save INR {offer} on processing fees if you apply this week."),
+        ("promotion", "Exclusive card benefits", "Enjoy lounge access and vouchers worth INR {offer} with your new credit card. Apply now."),
+        ("other", "Txn not completed", "Txn of INR {offer} at {shop} was unsuccessful due to low balance. Your account has not been debited."),
+        ("other", "Verification code", "Use {number} as the verification code to approve INR {offer}. It is valid for ten minutes."),
+    ],
+    "info@swiftpay.example": [
+        ("transaction", "Money sent", "₹{amount} is on its way to {merchant}. Sent on {date} from your linked bank account."),
+        ("transaction", "Payment to {merchant}", "Your payment to {merchant} went through on {date}. Amount: ₹{amount}."),
+        ("transaction", "Payment confirmation", "We confirm your payment of ₹{amount} at {merchant} dated {date}. Transaction ID {number}."),
+        ("refund", "You got a refund", "You got ₹{amount} back from {merchant} on {date}. Check your bank balance."),
+        ("refund", "Failed order refunded", "Your order at {merchant} failed, so we refunded ₹{amount} on {date}."),
+        ("bill", "Your bill has arrived", "New bill from {merchant}: ₹{amount}. Last day to pay is {date}."),
+        ("bill", "Do not miss your due date", "Only a few days left. Pay ₹{amount} to {merchant} by {date}."),
+        ("promotion", "Invite and earn", "Invite a friend to SwiftPay and both of you earn ₹{offer}. The more you invite, the more you earn."),
+        ("promotion", "Lucky draw", "Make three payments this week for a chance to win ₹{offer} in our lucky draw."),
+        ("other", "Payment is pending", "Your payment of ₹{offer} to {shop} is still pending. We will tell you when the status changes."),
+        ("other", "Bank account linked", "A new bank account was linked to your SwiftPay profile on {day}. Contact us if this was not you."),
+    ],
+    "care@metrocredit.example": [
+        ("transaction", "Credit card transaction", "A transaction of Rs {amount} was made on your MetroCredit card at {merchant} on {date}."),
+        ("transaction", "Your card was charged", "{merchant} has charged Rs {amount} to your MetroCredit card. Transaction date: {date}."),
+        ("transaction", "Contactless payment", "Tap and pay used at {merchant}. Rs {amount} was billed to your card on {date}."),
+        ("refund", "Refund posted to your card", "Rs {amount} was refunded by {merchant} and posted to your card account on {date}."),
+        ("refund", "Merchant credit received", "We received a merchant credit of Rs {amount} from {merchant} on {date}. Your outstanding is now lower."),
+        ("bill", "Minimum amount due", "The amount due for {merchant} is Rs {amount}. Please pay on or before {date}."),
+        ("bill", "Upcoming charge", "{merchant} will charge Rs {amount} to your card on {date}. Cancel before that date if you do not want it."),
+        ("promotion", "Increase your credit limit", "You can now increase your credit limit by Rs {offer}. Reply YES to accept this offer."),
+        ("promotion", "Dining delights", "Eat out at {shop} and save Rs {offer} with your MetroCredit card every weekend."),
+        ("other", "Transaction not approved", "We did not approve a transaction of Rs {offer} at {shop} for your safety. Nothing was charged."),
+        ("other", "Card settings changed", "International use was turned off for your card on {day}. You can change this in the app."),
+    ],
+    "orders@shopsquare.example": [
+        ("transaction", "Order confirmed", "Thanks for your order. {merchant} received your payment of ₹{amount} on {date}. Order ID {number}."),
+        ("transaction", "Invoice from {merchant}", "Invoice {number}. Sold by {merchant}. Grand total ₹{amount}, paid on {date}."),
+        ("transaction", "Thank you for shopping", "You bought items from {merchant} worth ₹{amount} on {date}. Your payment was successful."),
+        ("refund", "Your refund has been processed", "We have processed your refund of ₹{amount} for the {merchant} order on {date}."),
+        ("refund", "Item returned", "We got your returned item from {merchant}. ₹{amount} was sent back to your payment method on {date}."),
+        ("bill", "Payment needed for your order", "Your {merchant} order is on hold. Please pay ₹{amount} by {date} to confirm it."),
+        ("bill", "Membership renewal", "Your {merchant} membership ends on {date}. Renewal amount: ₹{amount}."),
+        ("promotion", "Price drop alert", "Prices dropped at {shop}. Save as much as ₹{offer} on items you viewed."),
+        ("promotion", "Coupon inside", "Here is a coupon worth ₹{offer} for your next order at {shop}. Hurry, it expires soon."),
+        ("other", "Your order has shipped", "Your {shop} order {number} has shipped and should arrive by {day}."),
+        ("other", "Payment unsuccessful", "Your payment of ₹{offer} for the {shop} order did not succeed. Please try another method."),
+    ],
+    "notify@bluebank.example": [
+        ("transaction", "BlueBank alert: money out", "Money out: Rs. {amount}. To: {merchant}. On: {date}. Account ending 6178."),
+        ("transaction", "Auto payment completed", "Your auto payment to {merchant} was completed on {date}. Rs. {amount} was taken from your account."),
+        ("transaction", "Online payment made", "You made an online payment of Rs. {amount} to {merchant} on {date} through BlueBank."),
+        ("refund", "BlueBank alert: money in", "Money in: Rs. {amount}. Refund from: {merchant}. On: {date}. Account ending 6178."),
+        ("refund", "Chargeback completed", "Your chargeback against {merchant} was successful. Rs. {amount} was given back to you on {date}."),
+        ("bill", "Bill reminder", "Your {merchant} bill is unpaid. Rs. {amount} should be paid by {date}."),
+        ("bill", "Mandate notice", "As per your mandate, {merchant} will collect Rs. {amount} from your account on {date}."),
+        ("promotion", "Save more with a fixed deposit", "Open a fixed deposit of Rs. {offer} or more and earn a higher interest rate."),
+        ("promotion", "Insurance offer", "Protect your family with cover starting at Rs. {offer} a year. Limited period offer."),
+        ("other", "Payment returned", "Your payment of Rs. {offer} to {shop} was rejected by the bank. The money stayed in your account."),
+        ("other", "Password changed", "Your BlueBank password was changed on {day}. If you did not do this, contact us."),
     ],
 }
 
