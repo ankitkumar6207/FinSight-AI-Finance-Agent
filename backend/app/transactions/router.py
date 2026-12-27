@@ -6,7 +6,7 @@ from sqlalchemy.orm import Session
 from app.auth.dependencies import get_current_user
 from app.db.models import Transaction, User
 from app.db.session import get_db
-from app.transactions.category import find_category, save_category
+from app.transactions.category import save_category
 from app.transactions.reader import read_email
 from app.transactions.schemas import (
     EmailInput,
@@ -14,6 +14,7 @@ from app.transactions.schemas import (
     TransactionResponse,
     TransactionUpdate,
 )
+from app.transactions.service import save_transaction
 
 router = APIRouter(prefix="/transactions", tags=["transactions"])
 
@@ -40,20 +41,7 @@ def add_from_email(
     if result["type"] not in ["transaction", "refund"]:
         return {"saved": False, "type": result["type"]}
 
-    merchant = result["merchant"][:200] if result["merchant"] else None
-
-    transaction = Transaction(
-        user_id=user.id,
-        type=result["type"],
-        amount=result["amount"],
-        transaction_date=result["date"],
-        merchant=merchant,
-        category=find_category(db, user.id, merchant),
-        read_by=result["read_by"],
-        needs_review=result["needs_review"],
-        email_hash=email_hash,
-    )
-    db.add(transaction)
+    transaction = save_transaction(db, user.id, result, email_hash)
     db.commit()
     db.refresh(transaction)
 

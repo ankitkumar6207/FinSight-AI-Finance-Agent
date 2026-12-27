@@ -62,3 +62,17 @@ class GmailAccount(Base):
     months = Column(Integer, nullable=False)
     last_synced_at = Column(DateTime(timezone=True), nullable=True)
     created_at = Column(DateTime(timezone=True), server_default=func.now(), nullable=False)
+
+class Email(Base):
+    __tablename__ = "emails"
+    __table_args__ = (UniqueConstraint("user_id", "gmail_id"),)
+
+    id = Column(Integer, primary_key=True)
+    user_id = Column(ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
+    gmail_id = Column(String(50), nullable=False)
+    message_id = Column(String(1000), nullable=True)
+    sender = Column(String(320), nullable=False)
+    received_at = Column(DateTime(timezone=True), nullable=False)
+    type = Column(String(20), nullable=False)
+    transaction_id = Column(ForeignKey("transactions.id", ondelete="SET NULL"), nullable=True)
+    created_at = Column(DateTime(timezone=True), server_default=func.now(), nullable=False)

@@ -59,6 +59,16 @@ def get_tokens(code):
     response.raise_for_status()
     return response.json()
 
+def get_access_token(refresh_token):
+    data = {
+        "refresh_token": refresh_token,
+        "client_id": settings.google_client_id,
+        "client_secret": settings.google_client_secret,
+        "grant_type": "refresh_token",
+    }
+    response = requests.post(TOKEN_URL, data=data, timeout=10)
+    response.raise_for_status()
+    return response.json()["access_token"]
 
 def get_gmail_address(access_token):
     headers = {"Authorization": f"Bearer {access_token}"}

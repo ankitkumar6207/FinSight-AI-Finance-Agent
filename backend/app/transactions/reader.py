@@ -84,11 +84,12 @@ def looks_wrong(details):
     return not re.fullmatch(r"[A-Za-z&.' -]+", details["merchant"])
 
 
-def find_details(extractor, text):
+def find_details(extractor, text, use_gemini):
     details = ask_spacy(extractor, text)
     if not looks_wrong(details):
         return details, "spaCy", False
-
+    if not use_gemini:
+        return details, "spaCy", True
     try:
         answer = ask_gemini(text)
     except Exception as error:
@@ -120,7 +121,7 @@ def to_date(value):
     return None
 
 
-def read_email(subject, text):
+def read_email(subject, text, use_gemini=True):
     classifier, extractor = load_models()
 
     full_text = subject + " " + text
@@ -131,7 +132,7 @@ def read_email(subject, text):
     if email_type not in ["transaction", "refund"]:
         return {"type": email_type}
 
-    details, read_by, unclear = find_details(extractor, text)
+    details, read_by, unclear = find_details(extractor, text, use_gemini)
     amount = to_amount(details["amount"])
     date = to_date(details["date"])
 
