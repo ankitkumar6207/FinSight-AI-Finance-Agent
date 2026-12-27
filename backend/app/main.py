@@ -4,9 +4,11 @@ from sqlalchemy.orm import Session
 
 from app.db.session import get_db
 from app.auth.router import router as auth_router
+from app.transactions.router import router as transactions_router
 
 app = FastAPI(title="FinSight API")
 app.include_router(auth_router)
+app.include_router(transactions_router)
 
 @app.get("/health")
 def health(db: Session = Depends(get_db)):
