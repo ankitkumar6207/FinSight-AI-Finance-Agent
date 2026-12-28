@@ -22,6 +22,7 @@ function describeResult(result: SyncResult) {
   if (result.read === 0) return 'No new emails.'
 
   let text = `${result.read} emails read. ${result.saved} payments saved`
+  if (result.joined > 0) text += `, ${result.joined} joined as duplicates`
   if (result.needs_review > 0) text += `, ${result.needs_review} need your review`
   if (result.remaining > 0) text += `. ${result.remaining} are left, so click Sync now again`
   return `${text}.`

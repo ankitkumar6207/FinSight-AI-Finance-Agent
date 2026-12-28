@@ -2,6 +2,7 @@ import csv
 import random
 import sys
 from pathlib import Path
+import re
 
 import spacy
 from spacy.training import Example
@@ -18,8 +19,10 @@ EXAMPLE = "Rs.850 was debited from your account at Blue Cafe on 5 Jan 2027."
 
 
 def clean_text(text):
-    # spaCy reads "Rs.499" as one word, so we separate them
-    return text.replace("Rs.", "Rs ")
+    # spaCy reads "Rs.499" and "UPI/1234/SHOP" as one word, so we separate them.
+    # Dates like 25/12/26 stay the same, because they have no letters
+    text = text.replace("Rs.", "Rs ")
+    return re.sub(r"(?<=[A-Za-z])/|/(?=[A-Za-z])", " / ", text)
 
 
 def load_emails():

@@ -1,9 +1,11 @@
 import hashlib
 from datetime import datetime, timedelta, timezone
 
-from app.db.models import Email
+from app.db.models import Email, Transaction
 from app.gmail.messages import find_message_ids, get_message, read_message
+from app.transactions.duplicates import add_missing_details, find_duplicate
 from app.transactions.reader import read_email
+from app.transactions.rules import SAVED_TYPES
 from app.transactions.service import save_transaction
 
 MAX_EMAILS = 200
@@ -22,7 +24,14 @@ def create_query(months):
 
 def save_email(db, user_id, message):
     # Real emails are never sent to Gemini
-    result = read_email(message["subject"], message["text"], use_gemini=False)
+    result = read_email(
+        message["subject"],
+        message["text"],
+        use_gemini=False,
+        sender=message["sender"],
+        sender_name=message["sender_name"],
+        received_on=message["received_at"].astimezone(INDIA).date(),
+    )
 
     email = Email(
         user_id=user_id,
@@ -33,13 +42,24 @@ def save_email(db, user_id, message):
         type=result["type"],
     )
 
-    if result["type"] in ["transaction", "refund"]:
-        # If the email has no date, use the day it arrived
-        if result["date"] is None:
-            result["date"] = message["received_at"].astimezone(INDIA).date()
-
+    if result["type"] in SAVED_TYPES:
         email_hash = hashlib.sha256(f"gmail:{message['gmail_id']}".encode()).hexdigest()
-        transaction = save_transaction(db, user_id, result, email_hash, use_gemini=False)
+
+        # If this payment is already saved, use it again instead of adding it twice
+        transaction = (
+            db.query(Transaction)
+            .filter(Transaction.user_id == user_id, Transaction.email_hash == email_hash)
+            .first()
+        )
+        if transaction is None:
+            # The bank and the shop may both send an email about one payment
+            transaction = find_duplicate(db, user_id, result, message["sender"])
+            if transaction:
+                add_missing_details(db, transaction, result)
+                result["joined"] = True
+
+        if transaction is None:
+            transaction = save_transaction(db, user_id, result, email_hash, use_gemini=False)
         email.transaction_id = transaction.id
 
     db.add(email)
@@ -57,13 +77,16 @@ def sync_emails(db, account, access_token):
     new_ids = [gmail_id for gmail_id in found if gmail_id not in already_read]
 
     saved = 0
+    joined = 0
     needs_review = 0
 
     for gmail_id in new_ids[:MAX_EMAILS]:
         message = read_message(get_message(access_token, gmail_id))
         result = save_email(db, user_id, message)
 
-        if result["type"] in ["transaction", "refund"]:
+        if result.get("joined"):
+            joined += 1
+        elif result["type"] in SAVED_TYPES:
             saved += 1
             needs_review += result["needs_review"]
 
@@ -74,6 +97,7 @@ def sync_emails(db, account, access_token):
     return {
         "read": read,
         "saved": saved,
+        "joined": joined,
         "needs_review": needs_review,
         "remaining": len(new_ids) - read,
     }

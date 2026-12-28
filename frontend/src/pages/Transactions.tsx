@@ -112,7 +112,7 @@ function Transactions() {
                 <TransactionRow
                   key={transaction.id}
                   transaction={transaction}
-                  onSaved={loadTransactions}
+                  onChanged={loadTransactions}
                 />
               ))}
             </tbody>

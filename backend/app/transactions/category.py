@@ -1,6 +1,8 @@
+import re
+
 from google import genai
 from pydantic import BaseModel
-import re
+
 from app.core.config import settings
 from app.db.models import MerchantCategory
 from app.transactions.reader import GEMINI_MODEL
@@ -17,11 +19,15 @@ Name: """
 KNOWN_SHOPS = {
     "Subscription": ["netflix", "spotify", "hotstar", "amazon prime", "youtube", "google one", "apple"],
     "Food": ["swiggy", "zomato", "blinkit", "zepto", "bigbasket", "dominos", "mcdonalds", "kfc", "starbucks"],
-    "Travel": ["uber", "ola", "rapido", "irctc", "makemytrip", "redbus", "indigo", "air india", "namma metro"],
+    "Travel": ["uber", "ola", "rapido", "irctc", "makemytrip", "redbus", "indigo", "air india",
+               "metro", "bmtc", "bmrcl", "cleartrip", "nuego", "abhibus", "agoda"],
     "Bills": ["airtel", "jio", "vodafone", "bescom", "act fibernet", "tata power", "lic"],
     "Health": ["apollo", "pharmeasy", "netmeds", "1mg", "practo", "cult fit"],
-    "Shopping": ["amazon", "flipkart", "myntra", "ajio", "meesho", "nykaa", "dmart", "ikea", "decathlon"],
+    # Banks cut long names, like "flipkar". ASSPL is the company name of Amazon
+    "Shopping": ["amazon", "flipkart", "flipkar", "myntra", "ajio", "meesho", "nykaa", "dmart", "ikea", "decathlon",
+                 "snitch", "asspl", "reliance re"],
 }
+
 
 class CategoryAnswer(BaseModel):
     category: Category

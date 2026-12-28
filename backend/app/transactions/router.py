@@ -8,6 +8,7 @@ from app.db.models import Transaction, User
 from app.db.session import get_db
 from app.transactions.category import save_category
 from app.transactions.reader import read_email
+from app.transactions.rules import SAVED_TYPES
 from app.transactions.schemas import (
     EmailInput,
     EmailResult,
@@ -38,7 +39,7 @@ def add_from_email(
         raise HTTPException(status_code=409, detail="This email is already saved")
 
     result = read_email(data.subject, data.text)
-    if result["type"] not in ["transaction", "refund"]:
+    if result["type"] not in SAVED_TYPES:
         return {"saved": False, "type": result["type"]}
 
     transaction = save_transaction(db, user.id, result, email_hash)
@@ -91,3 +92,22 @@ def update_transaction(
     db.commit()
     db.refresh(transaction)
     return transaction
+
+
+@router.delete("/{transaction_id}", status_code=204)
+def delete_transaction(
+    transaction_id: int,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    transaction = (
+        db.query(Transaction)
+        .filter(Transaction.id == transaction_id, Transaction.user_id == user.id)
+        .first()
+    )
+    if transaction is None:
+        raise HTTPException(status_code=404, detail="Transaction not found")
+
+    # The email stays marked as read, so the next sync does not add it again
+    db.delete(transaction)
+    db.commit()

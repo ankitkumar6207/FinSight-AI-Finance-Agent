@@ -64,12 +64,12 @@ def fake_gmail(monkeypatch):
     monkeypatch.setattr("app.gmail.router.get_access_token", lambda token: "access-1")
     monkeypatch.setattr("app.gmail.sync.find_message_ids", lambda token, query: ["a", "b"])
     monkeypatch.setattr("app.gmail.sync.get_message", lambda token, gmail_id: create_message(gmail_id))
-    monkeypatch.setattr("app.gmail.sync.read_email", lambda subject, text, use_gemini: dict(PAYMENT))
+    monkeypatch.setattr("app.gmail.sync.read_email", lambda subject, text, **details: dict(PAYMENT))
 
 
 # Reading the text of an email
 
-def test_html_email_becomes_plain_text():
+def test_html_email_becomes_lines_of_text():
     html = "<style>p {color: red}</style><p>Rs.499 &amp; more<br>debited</p><script>x()</script>"
     payload = {
         "mimeType": "multipart/mixed",
@@ -83,7 +83,7 @@ def test_html_email_becomes_plain_text():
             }
         ],
     }
-    assert get_text(payload) == "Rs.499 & more debited"
+    assert get_text(payload) == "Rs.499 & more\ndebited"
 
 
 def test_sender_is_only_the_email_address():
@@ -96,7 +96,7 @@ def test_sync_saves_payments(client):
     asha = login_with_gmail(client, "asha@example.com")
     response = client.post("/gmail/sync", headers=asha)
 
-    assert response.json() == {"read": 2, "saved": 2, "needs_review": 0, "remaining": 0}
+    assert response.json() == {"read": 2, "saved": 2, "joined": 0, "needs_review": 0, "remaining": 0}
     assert client.get("/transactions", headers=asha).json()[0]["category"] == "Food"
     assert client.get("/gmail", headers=asha).json()["last_synced_at"] is not None
 
@@ -108,9 +108,23 @@ def test_same_email_is_read_only_once(client):
     assert count(Transaction) == 2
 
 
+def test_sync_works_when_only_the_payments_are_left(client):
+    asha = login_with_gmail(client, "asha@example.com")
+    client.post("/gmail/sync", headers=asha)
+
+    # The emails are deleted, but their payments are still there
+    with SessionLocal() as db:
+        db.query(Email).delete()
+        db.commit()
+
+    assert client.post("/gmail/sync", headers=asha).status_code == 200
+    assert count(Email) == 2
+    assert count(Transaction) == 2
+
+
 def test_promotion_is_remembered_but_not_saved_as_payment(client, monkeypatch):
     monkeypatch.setattr(
-        "app.gmail.sync.read_email", lambda subject, text, use_gemini: {"type": "promotion"}
+        "app.gmail.sync.read_email", lambda subject, text, **details: {"type": "promotion"}
     )
     asha = login_with_gmail(client, "asha@example.com")
     client.post("/gmail/sync", headers=asha)
@@ -119,8 +133,8 @@ def test_promotion_is_remembered_but_not_saved_as_payment(client, monkeypatch):
 
 
 def test_real_emails_are_never_sent_to_gemini(client, monkeypatch):
-    def read(subject, text, use_gemini):
-        assert use_gemini is False
+    def read(subject, text, **details):
+        assert details["use_gemini"] is False
         return {**PAYMENT, "merchant": "Rahul Sharma"}
 
     def fail(merchant):
@@ -133,12 +147,30 @@ def test_real_emails_are_never_sent_to_gemini(client, monkeypatch):
     assert client.get("/transactions", headers=asha).json()[0]["category"] == "Other"
 
 
-def test_missing_date_uses_the_day_it_arrived(client, monkeypatch):
-    result = {**PAYMENT, "date": None, "needs_review": True}
-    monkeypatch.setattr("app.gmail.sync.read_email", lambda subject, text, use_gemini: dict(result))
+def test_sender_and_day_are_given_to_the_reader(client, monkeypatch):
+    seen = {}
+
+    def read(subject, text, **details):
+        seen.update(details)
+        return {"type": "other"}
+
+    monkeypatch.setattr("app.gmail.sync.read_email", read)
     asha = login_with_gmail(client, "asha@example.com")
     client.post("/gmail/sync", headers=asha)
-    assert client.get("/transactions", headers=asha).json()[0]["transaction_date"] == "2027-01-06"
+    assert seen["sender"] == "alerts@bank.example"
+    assert seen["sender_name"] == "My Bank"
+    assert seen["received_on"] == date(2027, 1, 6)
+
+
+def test_card_bill_is_saved_with_its_own_type(client, monkeypatch):
+    result = {**PAYMENT, "type": "card_bill", "merchant": "Credit card bill"}
+    monkeypatch.setattr("app.gmail.sync.read_email", lambda subject, text, **details: dict(result))
+    asha = login_with_gmail(client, "asha@example.com")
+    client.post("/gmail/sync", headers=asha)
+
+    transaction = client.get("/transactions", headers=asha).json()[0]
+    assert transaction["type"] == "card_bill"
+    assert transaction["category"] == "Bills"
 
 
 def test_long_inbox_is_read_in_parts(client, monkeypatch):
