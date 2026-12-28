@@ -7,7 +7,7 @@ random.seed(42)
 OUTPUT_FILE = Path(__file__).parent / "data" / "emails.csv"
 
 # How many emails we want of each type
-COUNTS = {"transaction": 360, "refund": 160, "bill": 160, "promotion": 160, "other": 160}
+COUNTS = {"transaction": 800, "refund": 400, "bill": 350, "promotion": 400, "other": 550}
 
 # Made-up shop names, grouped by category
 MERCHANTS = {
@@ -24,6 +24,26 @@ MERCHANTS = {
     "Health": ["Care Pharmacy", "City Hospital", "Smile Dental", "Wellness Labs", "Eye Care Clinic",
                "Active Gym", "Health First", "MediQuick", "Yoga Studio", "Prime Diagnostics"],
 }
+
+# Small shops and people paid by UPI. The category can't be guessed from the name
+MERCHANTS["Other"] = [
+    "ASHOK GENERAL STORE", "LAKSHMI ENTERPRISES", "SRI SAI TRADERS", "Asha Verma", "RAVI KUMAR DAS",
+    "Imran Shaikh", "GEETA DEVI", "NEW BHARAT STORES", "KAVERI TECH PRIVATE LIMITED", "MOHAN LAL",
+]
+
+GREETINGS = ["", "", "Dear Customer, ", "Dear Sir/Madam, ", "Hi, ", "Hey Neha, ", "Hi Arjun, ", "Greetings! "]
+
+# Added to every type of email, so words like OTP in a footer mean nothing to the model
+FOOTERS = [
+    "",
+    " If this was not you, call us on 1800 000 0000 immediately.",
+    " Never share your OTP, PIN, CVV or password with anyone. We will never ask for them.",
+    " This is an automated email. Please do not reply. Regards, Customer Care Team",
+    " For any help, write to help@support.example © 2026 All rights reserved.",
+    " If you have not done this transaction, report it now. Do not share your OTP or card details."
+    " This is a system generated message. Warm regards, Your Bank",
+    " Terms and conditions apply. Download our app. Follow us for updates. Privacy policy.",
+]
 
 # (label, subject, body) for each sender
 TEMPLATES = {
@@ -159,6 +179,84 @@ TEMPLATES = {
         ("other", "Payment returned", "Your payment of Rs. {offer} to {shop} was rejected by the bank. The money stayed in your account."),
         ("other", "Password changed", "Your BlueBank password was changed on {day}. If you did not do this, contact us."),
     ],
+
+    # Realistic senders added in Phase 3, written like real bank, shopping and travel emails
+    "alerts@lotusbank.example": [
+        ("transaction", "INR {amount} was debited from your account", "INR {amount} was debited from your A/c no. XX0417. Date: {date} Info: UPI/P2M/{rrn}/{merchant}"),
+        ("transaction", "Debit alert for your account", "A debit of INR {amount} has happened in your A/c no. XX0417 on {date} at {time}. Transaction details: UPI/P2A/{rrn}/{merchant}/Bank."),
+        ("transaction", "Amount debited", "Amount: INR {amount} Date and time: {date}, {time} IST Account: XX0417 Details: POS/{merchant}/{rrn}"),
+        ("refund", "INR {amount} was credited to your account", "INR {amount} was credited to your A/c no. XX0417 on {date} at {time}. Info: REFUND/{rrn}/{merchant}"),
+        ("bill", "Credit card statement is generated", "The statement for your card XX0417 is here. Total payment due INR {amount}. Payee: {merchant}. Pay on or before {date}."),
+        ("promotion", "Pre-approved loan offer", "Get a pre-approved loan of up to INR {offer} credited to your account in minutes. Apply in the app."),
+        ("other", "Successful login", "You have logged in to internet banking on {day} at {time}. Your last login was on a known device."),
+        ("other", "Account statement", "Your account statement is attached to this email. Open it with the password you use for statements."),
+        ("other", "Transaction failed", "Your UPI transaction of INR {offer} to {shop} has failed. If the amount was debited, it will be returned. Ref {rrn}."),
+    ],
+    "care@riverbank.example": [
+        ("transaction", "You have done a UPI txn", "Rs.{amount} is debited from your account ending 5521 towards VPA pay{number}@okriver ({merchant}) on {date}. UPI transaction reference no.: {rrn}."),
+        ("transaction", "Account update", "We wish to inform you that Rs. {amount} is debited from your account **5521 on {date} for a payment to {merchant}."),
+        ("transaction", "Fund transfer done", "You have transferred Rs {amount} to {merchant} by NEFT on {date}. The reference number is {rrn}."),
+        ("refund", "Account credited", "Rs. {amount} is credited to your account **5521 on {date} by {merchant} towards a refund. Ref no. {rrn}."),
+        ("bill", "Standing instruction notice", "Rs. {amount} will be debited from your account on {date} for {merchant}. Keep enough balance."),
+        ("promotion", "Offers for you", "Use your River Bank card and get up to Rs {offer} off on flights, food and shopping. View all offers."),
+        ("other", "OTP for your payment", "{number} is your OTP to pay Rs {offer} at {shop}. It is valid for 5 minutes."),
+        ("other", "Profile updated", "The mobile number in your bank profile was changed on {day}. Visit a branch if you did not ask for this."),
+        ("other", "Payment declined", "We could not complete your card payment of Rs {offer} at {shop} on {day}. Your card has not been charged."),
+    ],
+    "hello@quickpay.example": [
+        ("transaction", "Payment of ₹{amount} successful", "You've paid ₹{amount} to {merchant} RRN {rrn} from your account on {date}. See all your payments in the app."),
+        ("transaction", "Sent ₹{amount}", "₹{amount} sent to {merchant} RRN: {rrn} Date: {date} Status: Successful"),
+        ("transaction", "Payment receipt", "Paid to {merchant} UPI Ref {rrn} Amount ₹{amount} Date {date} From: Savings account"),
+        ("refund", "Refund received", "You've got a refund of ₹{amount} from {merchant} RRN {rrn} on {date}. It is now in your account."),
+        ("bill", "Payment due", "Your {merchant} payment of ₹{amount} is due on {date}. Pay now to avoid extra charges."),
+        ("promotion", "Win rewards", "Make a UPI payment today and stand a chance to win ₹{offer}. Rewards are credited every week."),
+        ("other", "Request expired", "{shop} asked you for ₹{offer}. The request has expired and no money was paid."),
+        ("other", "New features", "Our app has a new look. Update it to see your payments and account in one place."),
+    ],
+    "cards@peakcard.example": [
+        ("transaction", "Card transaction alert", "Your Peak credit card ending 7745 was used for a payment of Rs {amount} at {merchant} on {date} at {time}."),
+        ("transaction", "Spend alert", "Rs. {amount} spent on your Peak card 7745 at {merchant} on {date}. Available limit is shown in the app."),
+        ("transaction", "Credit card used", "Thanks for using your Peak card. Transaction amount: INR {amount} Merchant name: {merchant} Date: {date} Time: {time}"),
+        ("refund", "Refund on your card", "A refund of Rs {amount} from {merchant} has been posted to your Peak card 7745 on {date}."),
+        ("bill", "Your card statement", "Total amount due for {merchant}: Rs {amount}. Minimum due can be paid by {date}. View statement."),
+        ("promotion", "Spend and earn", "Spend Rs {offer} on your Peak card this month and earn bonus points. Cashback is credited in 60 days."),
+        ("promotion", "Convert to EMI", "Pay for your big purchases in small parts. EMIs start from Rs {offer}. Know more."),
+        ("other", "Limit changed", "The limit on your Peak card was changed to Rs {offer} on {day}, as you asked."),
+    ],
+    "orders@bigbazaar24.example": [
+        ("transaction", "Order placed", "Thanks for shopping with us. Order ID OD{rrn}. Seller: {merchant}. Order total: ₹{amount}. Paid online on {date}. Track your order in the app. Return within 7 days."),
+        ("transaction", "Your order receipt", "Receipt for order {rrn}. Order date: {date}. Item price, taxes and delivery. Total: ₹{amount}. Sold by {merchant}. Need help? Visit our help page."),
+        ("refund", "Refund completed", "Great news! The refund for your return {rrn} is complete. Refund amount: ₹{amount}. Seller: {merchant}. Refunded on {date}. View return details."),
+        ("refund", "We have sent your refund", "₹{amount} for your {merchant} order has been refunded on {date}. Return ID {rrn}. Banks may take a few days to show it."),
+        ("bill", "Complete your payment", "Your {merchant} order {rrn} is waiting. Pay ₹{amount} by {date} or it will be cancelled."),
+        ("promotion", "Sale is live", "Up to 70% off on shoes, clothes and more. Extra ₹{offer} off with code SAVE{number}. Shop now. Unsubscribe"),
+        ("promotion", "Picked for you", "New styles you may like. See what is trending this week. Free delivery on your next order. Unsubscribe"),
+        ("other", "Out for delivery", "Your order {rrn} from {shop} is out for delivery and will reach you by {day}. Keep your phone near you."),
+        ("other", "Return requested", "We have your return request {rrn} for the {shop} order. Pickup is planned on {day}. The refund starts after pickup."),
+        ("other", "How was your order?", "Your order from {shop} arrived on {day}. Tell us how it was. It takes one minute."),
+    ],
+    "tickets@gotrip.example": [
+        ("transaction", "Your ticket is booked", "Booking confirmed with {merchant}. Booking ID {rrn}. Bengaluru to Chennai, seat 14. Total fare paid: Rs. {amount} on {date}. Carry an ID card."),
+        ("transaction", "Payment received for your trip", "We have received Rs. {amount} from you for {merchant} on {date}. PNR {number}. Your e-ticket is attached."),
+        ("refund", "Cancellation refund", "Your ticket with {merchant} is cancelled. Refund of Rs. {amount} was made on {date}. Booking ID {rrn}."),
+        ("bill", "Hold your fare", "Your fare with {merchant} is on hold. Pay Rs. {amount} before {date} to confirm the seat."),
+        ("promotion", "Weekend trips", "Buses and flights from Rs. {offer}. Book this weekend and save more with bank offers. Unsubscribe"),
+        ("other", "Trip reminder", "Your trip starts on {day}. Boarding begins at {time}. Reach 30 minutes early. PNR {number}."),
+    ],
+    "receipts@appmarket.example": [
+        ("transaction", "Your order receipt from App Market", "Thank you. You bought an item from {merchant} on App Market. Order number: {rrn} Order date: {date} Item Price Total: ₹{amount} Payment method: UPI"),
+        ("transaction", "Subscription receipt", "Your {merchant} subscription on App Market was renewed on {date}. Total charged: ₹{amount} including tax. Manage subscriptions at any time."),
+        ("refund", "Your refund", "Your refund for {merchant} is processed. Amount: ₹{amount} Date: {date} Order number: {rrn}"),
+        ("bill", "Subscription renews soon", "Your {merchant} subscription renews on {date} for ₹{amount}. Cancel before that day if you do not want it."),
+        ("promotion", "Deals this week", "Games and apps at a lower price. Get ₹{offer} off your next purchase. See deals."),
+        ("other", "Subscription cancelled", "You cancelled your {shop} subscription. You can use it until {day}. You will not be charged again."),
+    ],
+    "news@socialhub.example": [
+        ("promotion", "New ideas for you", "We found {number} new ideas you might love. See more like this. Unsubscribe"),
+        ("promotion", "Free credits", "Start your free trial and get ₹{offer} in credits. No card needed. Unsubscribe"),
+        ("other", "Security alert", "A new sign-in to your account was noticed on {day}. If it was you, you do not need to do anything."),
+        ("other", "Policy update", "We are updating our terms on {day}. Nothing changes in how you use your account."),
+    ],
 }
 
 
@@ -175,6 +273,9 @@ def random_date():
         f"{day:02d}/{number}/26",
         f"{day} {name} 2026",
         f"{name} {day}, 2026",
+        f"{day:02d}-{number}-26",
+        f"{day:02d}/{number}/2026",
+        f"{day:02d} {name} 2026",
     ])
 
 
@@ -195,13 +296,15 @@ def create_email(sender, label, subject, body):
         "shop": random.choice(MERCHANTS["Shopping"] + MERCHANTS["Food"]),
         "day": random_date(),
         "number": random.randint(100000, 999999),
+        "rrn": random.randint(100000000000, 999999999999),
+        "time": f"{random.randint(1, 23):02d}:{random.randint(0, 59):02d}:{random.randint(0, 59):02d}",
     }
 
     has_details = label in ["transaction", "refund", "bill"]
     return {
         "sender": sender,
         "subject": subject.format(**values),
-        "body": body.format(**values),
+        "body": random.choice(GREETINGS) + body.format(**values) + random.choice(FOOTERS),
         "label": label,
         "amount": amount if has_details else "",
         "date": date if has_details else "",
@@ -229,6 +332,11 @@ def main():
             email = create_email(sender, label, subject, body)
 
             if email["body"] in used_bodies:
+                continue
+
+            # spaCy needs to know exactly where each answer is, so it must appear only once
+            answers = [email["amount"], email["date"], email["merchant"]]
+            if any(answer and email["body"].count(answer) != 1 for answer in answers):
                 continue
 
             used_bodies.add(email["body"])

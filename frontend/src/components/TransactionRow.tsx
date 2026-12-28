@@ -1,7 +1,12 @@
 import { useState } from 'react'
-import { updateTransaction, type Transaction } from '../api'
+import { deleteTransaction, updateTransaction, type Transaction } from '../api'
 
 const categories = ['Food', 'Shopping', 'Travel', 'Subscription', 'Bills', 'Health', 'Other']
+const typeNames: Record<string, string> = {
+  transaction: 'Payment',
+  refund: 'Refund',
+  card_bill: 'Card bill',
+}
 const inputStyle = 'w-full min-w-32 rounded border border-slate-400 px-2 py-1'
 
 function formatDate(date: string | null) {
@@ -21,10 +26,10 @@ function formatAmount(transaction: Transaction) {
 
 type Props = {
   transaction: Transaction
-  onSaved: () => void
+  onChanged: () => void
 }
 
-function TransactionRow({ transaction, onSaved }: Props) {
+function TransactionRow({ transaction, onChanged }: Props) {
   const [editing, setEditing] = useState(false)
   const [error, setError] = useState('')
 
@@ -42,7 +47,19 @@ function TransactionRow({ transaction, onSaved }: Props) {
       })
       setEditing(false)
       setError('')
-      onSaved()
+      onChanged()
+    } catch (err) {
+      setError((err as Error).message)
+    }
+  }
+
+  async function handleDelete() {
+    const name = transaction.merchant ?? 'Unknown shop'
+    if (!window.confirm(`Delete ${name}, ${formatAmount(transaction)}? This can't be undone.`)) return
+
+    try {
+      await deleteTransaction(transaction.id)
+      onChanged()
     } catch (err) {
       setError((err as Error).message)
     }
@@ -70,8 +87,9 @@ function TransactionRow({ transaction, onSaved }: Props) {
         <td className="p-3">
           <select form={formId} name="type" aria-label="Type"
             defaultValue={transaction.type} className={inputStyle}>
-            <option value="transaction">Payment</option>
-            <option value="refund">Refund</option>
+            {Object.entries(typeNames).map(([value, name]) => (
+              <option key={value} value={value}>{name}</option>
+            ))}
           </select>
         </td>
         <td className="p-3">
@@ -101,12 +119,16 @@ function TransactionRow({ transaction, onSaved }: Props) {
         )}
       </td>
       <td className="p-3">{transaction.category}</td>
-      <td className="p-3">{transaction.type === 'refund' ? 'Refund' : 'Payment'}</td>
+      <td className="p-3">{typeNames[transaction.type]}</td>
       <td className={`whitespace-nowrap p-3 text-right font-semibold ${transaction.type === 'refund' ? 'text-green-800' : ''}`}>
         {formatAmount(transaction)}
       </td>
       <td className="p-3">
-        <button onClick={() => setEditing(true)} className="text-blue-700 underline">Edit</button>
+        <div className="flex gap-3">
+          <button onClick={() => setEditing(true)} className="text-blue-700 underline">Edit</button>
+          <button onClick={handleDelete} className="text-red-700 underline">Delete</button>
+        </div>
+        {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
       </td>
     </tr>
   )

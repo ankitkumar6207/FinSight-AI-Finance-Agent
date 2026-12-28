@@ -30,8 +30,10 @@ class GmailStatus(BaseModel):
     months: int | None = None
     last_synced_at: datetime | None = None
 
+
 class SyncResult(BaseModel):
     read: int
     saved: int
+    joined: int
     needs_review: int
     remaining: int

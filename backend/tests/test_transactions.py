@@ -138,3 +138,22 @@ def test_user_category_is_remembered_for_next_time(client):
     new_email = "Rs.499 was debited from your account at StreamApp on 15 Jan 2027."
     assert add_email(client, asha, new_email).json()["transaction"]["category"] == "Shopping"
     assert add_email(client, ravi, new_email).json()["transaction"]["category"] == "Subscription"
+
+
+# Deleting transactions
+
+def test_user_can_delete_a_transaction(client):
+    asha = login_as(client, "asha@example.com")
+    transaction_id = add_email(client, asha).json()["transaction"]["id"]
+
+    assert client.delete(f"/transactions/{transaction_id}", headers=asha).status_code == 204
+    assert client.get("/transactions", headers=asha).json() == []
+
+
+def test_user_cannot_delete_someone_elses_transaction(client):
+    asha = login_as(client, "asha@example.com")
+    ravi = login_as(client, "ravi@example.com")
+    transaction_id = add_email(client, asha).json()["transaction"]["id"]
+
+    assert client.delete(f"/transactions/{transaction_id}", headers=ravi).status_code == 404
+    assert len(client.get("/transactions", headers=asha).json()) == 1

@@ -1,18 +1,17 @@
 import pandas as pd
 from sklearn.metrics import classification_report, confusion_matrix
 
-from rules import DATA_FILE, classify
-from train_classifier import create_model
+from rules import classify
+from train_classifier import create_model, read_emails
 
 LABELS = ["transaction", "refund", "bill", "promotion", "other"]
 
-# We always test on these 5, so old and new scores can be compared
+# Realistic senders. Each one is hidden from the model while we test it
 TEST_SENDERS = [
-    "alerts@northbank.example",
-    "updates@crestbank.example",
-    "no-reply@payquick.example",
-    "service@zipcard.example",
-    "hello@onewallet.example",
+    "alerts@lotusbank.example",
+    "care@riverbank.example",
+    "hello@quickpay.example",
+    "orders@bigbazaar24.example",
 ]
 
 
@@ -26,8 +25,7 @@ def show_result(name, correct_labels, answers):
 
 
 def main():
-    emails = pd.read_csv(DATA_FILE)
-    emails["text"] = emails["subject"] + " " + emails["body"]
+    emails = read_emails()
 
     correct_labels = []
     rules_answers = []

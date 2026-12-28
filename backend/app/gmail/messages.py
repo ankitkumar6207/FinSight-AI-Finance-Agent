@@ -53,12 +53,13 @@ def get_text(payload):
         page = BeautifulSoup(html, "html.parser")
         for tag in page(["style", "script", "head"]):
             tag.decompose()
-        text = page.get_text(" ")
+        text = page.get_text("\n")
     else:
         text = find_part(payload, "text/plain") or ""
 
-    # Replace many spaces and lines with one space
-    return " ".join(text.split())[:MAX_TEXT]
+    # Keep the lines, so we can read "Merchant Name:" and the shop below it
+    lines = [" ".join(line.split()) for line in text.splitlines()]
+    return "\n".join(line for line in lines if line)[:MAX_TEXT]
 
 
 def read_message(message):
@@ -66,10 +67,14 @@ def read_message(message):
     for header in message["payload"].get("headers", []):
         headers[header["name"].lower()] = header["value"]
 
+    # "AJIO <refund@ajio.com>" becomes "AJIO" and "refund@ajio.com"
+    sender_name, sender = parseaddr(headers.get("from", ""))
+
     return {
         "gmail_id": message["id"],
         "message_id": headers.get("message-id", "")[:1000] or None,
-        "sender": parseaddr(headers.get("from", ""))[1].lower()[:320],
+        "sender": sender.lower()[:320],
+        "sender_name": sender_name.strip(),
         "subject": headers.get("subject", ""),
         "received_at": datetime.fromtimestamp(int(message["internalDate"]) / 1000, timezone.utc),
         "text": get_text(message["payload"]),

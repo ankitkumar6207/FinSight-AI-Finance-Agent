@@ -13,7 +13,7 @@ class EmailInput(BaseModel):
 
 
 class TransactionUpdate(BaseModel):
-    type: Literal["transaction", "refund"] | None = None
+    type: Literal["transaction", "refund", "card_bill"] | None = None
     amount: Decimal | None = Field(default=None, gt=0, max_digits=12, decimal_places=2)
     transaction_date: date | None = None
     merchant: str | None = Field(default=None, min_length=1, max_length=200)
