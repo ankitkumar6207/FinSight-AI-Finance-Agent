@@ -125,6 +125,7 @@ export type GmailStatus = {
   gmail_address: string | null
   months: number | null
   last_synced_at: string | null
+  needs_reconnect: boolean
 }
 
 export function getGmailStatus(): Promise<GmailStatus> {

@@ -61,6 +61,7 @@ class GmailAccount(Base):
     encrypted_token = Column(String(2000), nullable=False)
     months = Column(Integer, nullable=False)
     last_synced_at = Column(DateTime(timezone=True), nullable=True)
+    needs_reconnect = Column(Boolean, server_default="false", nullable=False)
     created_at = Column(DateTime(timezone=True), server_default=func.now(), nullable=False)
 
 class Email(Base):

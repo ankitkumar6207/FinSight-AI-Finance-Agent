@@ -101,6 +101,14 @@ def test_connecting_again_does_not_create_a_second_account(client):
     assert len(get_saved_accounts()) == 1
     assert get_saved_accounts()[0].months == 6
 
+def test_connecting_again_turns_auto_sync_back_on(client):
+    user_id, asha = login_as(client, "asha@example.com")
+    connect(client, asha, create_state(user_id, 1))
+    with SessionLocal() as db:
+        db.query(GmailAccount).update({"needs_reconnect": True})
+        db.commit()
+
+    assert connect(client, asha, create_state(user_id, 1)).json()["needs_reconnect"] is False
 
 # Settings and disconnecting
 

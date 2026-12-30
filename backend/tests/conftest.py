@@ -28,6 +28,28 @@ def create_test_database():
     connection.close()
 
 
+class FakeRedis:
+    # A small copy of Redis, so the tests don't need the real one
+    def __init__(self):
+        self.notes = {}
+
+    def set(self, name, value, nx, ex):
+        if name in self.notes:
+            return None
+        self.notes[name] = value
+        return True
+
+    def delete(self, name):
+        self.notes.pop(name, None)
+
+
+@pytest.fixture(autouse=True)
+def fake_redis(monkeypatch):
+    fake = FakeRedis()
+    monkeypatch.setattr("app.gmail.lock.redis_client", fake)
+    return fake
+
+
 @pytest.fixture
 def client():
     Base.metadata.drop_all(engine)

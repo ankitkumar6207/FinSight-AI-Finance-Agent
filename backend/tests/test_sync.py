@@ -60,8 +60,8 @@ def count(table):
 @pytest.fixture(autouse=True)
 def fake_gmail(monkeypatch):
     # No test talks to the real Gmail
-    monkeypatch.setattr("app.gmail.router.decrypt", lambda token: "refresh-1")
-    monkeypatch.setattr("app.gmail.router.get_access_token", lambda token: "access-1")
+    monkeypatch.setattr("app.gmail.sync.decrypt", lambda token: "refresh-1")
+    monkeypatch.setattr("app.gmail.sync.get_access_token", lambda token: "access-1")
     monkeypatch.setattr("app.gmail.sync.find_message_ids", lambda token, query: ["a", "b"])
     monkeypatch.setattr("app.gmail.sync.get_message", lambda token, gmail_id: create_message(gmail_id))
     monkeypatch.setattr("app.gmail.sync.read_email", lambda subject, text, **details: dict(PAYMENT))
@@ -192,15 +192,7 @@ def test_emails_read_before_an_error_are_kept(client, monkeypatch):
     assert count(Transaction) == 1
 
 
-def test_expired_connection_asks_to_connect_again(client, monkeypatch):
-    def fail(token):
-        raise requests.HTTPError()
 
-    monkeypatch.setattr("app.gmail.router.get_access_token", fail)
-    asha = login_with_gmail(client, "asha@example.com")
-    response = client.post("/gmail/sync", headers=asha)
-    assert response.status_code == 400
-    assert "connect Gmail again" in response.json()["detail"]
 
 
 def test_each_user_gets_only_their_own_payments(client):

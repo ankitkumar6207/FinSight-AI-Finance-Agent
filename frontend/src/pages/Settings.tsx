@@ -86,11 +86,12 @@ function Settings() {
 
     try {
       setMessage(describeResult(await syncGmail()))
-      setGmail(await getGmailStatus())
     } catch (err) {
       showError(err as Error)
     }
 
+    // Also after an error, because Google may have ended our access
+    getGmailStatus().then(setGmail).catch(showError)
     setSyncing(false)
   }
 
@@ -128,6 +129,13 @@ function Settings() {
               {gmail.connected && (
                 <div className="mt-6">
                   <p className="font-semibold text-green-800">Connected: {gmail.gmail_address}</p>
+                  {gmail.needs_reconnect ? (
+                    <p className="mt-1 text-red-700">
+                      Google ended our access, so new emails are not being read. Please connect Gmail again.
+                    </p>
+                  ) : (
+                    <p className="mt-1 text-slate-600">New emails are read automatically.</p>
+                  )}
                   <p className="mt-1 text-slate-600">
                     Last synced:{' '}
                     {gmail.last_synced_at ? new Date(gmail.last_synced_at).toLocaleString('en-IN') : 'Not yet'}
@@ -152,13 +160,22 @@ function Settings() {
               <div className="mt-6">
                 {gmail.connected ? (
                   <div className="flex flex-wrap gap-3">
-                    <button
-                      onClick={handleSync}
-                      disabled={syncing}
-                      className="rounded-lg bg-blue-700 px-5 py-2 font-semibold text-white hover:bg-blue-800 disabled:bg-slate-500"
-                    >
-                      {syncing ? 'Reading your emails...' : 'Sync now'}
-                    </button>
+                    {gmail.needs_reconnect ? (
+                      <button
+                        onClick={handleConnect}
+                        className="rounded-lg bg-blue-700 px-5 py-2 font-semibold text-white hover:bg-blue-800"
+                      >
+                        Connect again
+                      </button>
+                    ) : (
+                      <button
+                        onClick={handleSync}
+                        disabled={syncing}
+                        className="rounded-lg bg-blue-700 px-5 py-2 font-semibold text-white hover:bg-blue-800 disabled:bg-slate-500"
+                      >
+                        {syncing ? 'Reading your emails...' : 'Sync now'}
+                      </button>
+                    )}
                     <button
                       onClick={handleDisconnect}
                       disabled={syncing}
