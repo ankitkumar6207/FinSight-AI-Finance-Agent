@@ -7,12 +7,13 @@ import { getLastDay, getLastMonths } from '../months'
 const monthOptions = getLastMonths(12)
 const cardStyle = 'rounded-xl bg-white p-5 shadow-sm'
 
-function describe(item: UnusualCategory) {
-  const usual = Number(item.usual)
-  if (usual === 0) return "You don't usually spend on this"
+function getExtra(item: UnusualCategory) {
+  return Number(item.spent) - Number(item.usual)
+}
 
-  const times = Number((Number(item.spent) / usual).toFixed(1))
-  return `${times} times your usual amount`
+function getBadge(item: UnusualCategory) {
+  const usual = Number(item.usual)
+  return usual === 0 ? 'New' : `${Number((Number(item.spent) / usual).toFixed(1))}x`
 }
 
 type Props = {
@@ -39,6 +40,9 @@ function UnusualSpending({ onError }: Props) {
       ignore = true
     }
   }, [month, onError])
+
+  const categories = data?.categories ?? []
+  const totalExtra = categories.reduce((total, item) => total + getExtra(item), 0)
 
   return (
     <section className="mt-12">
@@ -69,44 +73,73 @@ function UnusualSpending({ onError }: Props) {
         </p>
       )}
 
-      {data?.enough_months && data.categories.length === 0 && (
-        <p className={`mt-4 ${cardStyle}`}>Nothing unusual in {formatMonth(month)}.</p>
+      {data?.enough_months && categories.length === 0 && (
+        <div className={`mt-4 flex items-center gap-4 ${cardStyle}`}>
+          <span aria-hidden="true" className="flex size-11 items-center justify-center rounded-full bg-green-100 text-xl font-bold text-green-800">
+            ✓
+          </span>
+          <div>
+            <p className="font-semibold text-slate-900">Nothing unusual in {formatMonth(month)}</p>
+            <p className="text-slate-600">Every category was close to your normal spending, or below it.</p>
+          </div>
+        </div>
+      )}
+
+      {categories.length > 0 && (
+        <p className="mt-4 rounded-xl bg-amber-100 px-5 py-3 font-medium text-amber-900">
+          {formatMoney(totalExtra, 0)} more than usual in {categories.length}{' '}
+          {categories.length === 1 ? 'category' : 'categories'}
+        </p>
       )}
 
       <ul className="mt-4 grid gap-4 md:grid-cols-2">
-        {data?.categories.map((item) => (
-          <li key={item.category} className={cardStyle}>
-            <h3 className="text-lg font-semibold text-slate-900">{item.category}</h3>
-            <p className="font-medium text-amber-800">{describe(item)}</p>
+        {categories.map((item) => {
+          const usualPercent = (Number(item.usual) / Number(item.spent)) * 100
 
-            <div className="mt-4 flex justify-between text-sm">
-              <span>{formatMonth(month)}</span>
-              <span className="font-semibold">{formatMoney(item.spent)}</span>
-            </div>
-            <div className="mt-1 h-3 rounded-full bg-amber-600" />
+          return (
+            <li key={item.category} className={`${cardStyle} transition-shadow hover:shadow-md`}>
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <h3 className="font-medium text-slate-600">{item.category}</h3>
+                  <p className="text-2xl font-bold text-slate-900">{formatMoney(item.spent, 0)}</p>
+                </div>
+                <span className="rounded-full bg-amber-100 px-3 py-1 text-lg font-bold text-amber-900">
+                  {getBadge(item)}
+                </span>
+              </div>
 
-            <div className="mt-3 flex justify-between text-sm">
-              <span>Usual</span>
-              <span className="font-semibold">{formatMoney(item.usual)}</span>
-            </div>
-            <div className="mt-1 h-3 rounded-full bg-slate-100">
-              <div
-                className="h-3 rounded-full bg-slate-500"
-                style={{ width: `${(Number(item.usual) / Number(item.spent)) * 100}%` }}
-              />
-            </div>
+              <div className="mt-4 flex h-3 gap-0.5 overflow-hidden rounded-full">
+                <div className="bg-slate-400" style={{ width: `${usualPercent}%` }} />
+                <div className="flex-1 bg-amber-600" />
+              </div>
+              <div className="mt-2 flex justify-between text-sm">
+                <span className="text-slate-600">
+                  <span className="mr-1.5 inline-block size-3 rounded-sm bg-slate-400" />
+                  Usual {formatMoney(item.usual, 0)}
+                </span>
+                <span className="font-semibold text-amber-900">
+                  <span className="mr-1.5 inline-block size-3 rounded-sm bg-amber-600" />
+                  Extra {formatMoney(getExtra(item), 0)}
+                </span>
+              </div>
 
-            <p className="mt-4 text-sm text-slate-600">
-              Biggest payment: {item.biggest_merchant}, {formatMoney(item.biggest_amount)}
-            </p>
-            <Link
-              to={`/transactions?category=${item.category}&type=transaction&from=${month}-01&to=${getLastDay(month)}`}
-              className="mt-2 inline-block text-sm text-blue-700 underline"
-            >
-              See these transactions
-            </Link>
-          </li>
-        ))}
+              <div className="mt-4 flex justify-between gap-4 rounded-lg bg-slate-100 p-3 text-sm">
+                <span className="min-w-0">
+                  <span className="block text-slate-600">Biggest payment</span>
+                  <span className="block truncate font-medium text-slate-900">{item.biggest_merchant}</span>
+                </span>
+                <span className="self-end font-semibold text-slate-900">{formatMoney(item.biggest_amount, 0)}</span>
+              </div>
+
+              <Link
+                to={`/transactions?category=${item.category}&type=transaction&from=${month}-01&to=${getLastDay(month)}`}
+                className="mt-4 inline-block text-sm text-blue-700 underline"
+              >
+                See these transactions
+              </Link>
+            </li>
+          )
+        })}
       </ul>
     </section>
   )

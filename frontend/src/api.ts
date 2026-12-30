@@ -155,6 +155,22 @@ export function getUnusual(month: string): Promise<UnusualData> {
   return sendRequest(`/api/insights/unusual?month=${month}`, { headers: getHeaders() })
 }
 
+export type ForecastData = {
+  month: string
+  spent: string
+  history: { month: string; amount: string }[]
+  forecast: {
+    expected: string
+    low: string
+    high: string
+    best_method: string
+    methods: { name: string; error: string }[]
+  } | null
+}
+
+export function getForecast(): Promise<ForecastData> {
+  return sendRequest('/api/insights/forecast', { headers: getHeaders() })
+}
 export type GmailStatus = {
   connected: boolean
   gmail_address: string | null

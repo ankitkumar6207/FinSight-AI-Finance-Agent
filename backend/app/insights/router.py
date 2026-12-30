@@ -1,4 +1,6 @@
+from collections import defaultdict
 from datetime import datetime, timedelta, timezone
+from decimal import Decimal
 
 from fastapi import APIRouter, Depends, Query
 from sqlalchemy.orm import Session
@@ -7,7 +9,8 @@ from app.auth.dependencies import get_current_user
 from app.dashboard.router import get_last_months
 from app.db.models import Transaction, User
 from app.db.session import get_db
-from app.insights.schemas import SubscriptionsResponse, UnusualResponse
+from app.insights.forecast import FORECAST_MONTHS, create_forecast
+from app.insights.schemas import ForecastResponse, SubscriptionsResponse, UnusualResponse
 from app.insights.subscriptions import find_subscriptions
 from app.insights.unusual import MIN_MONTHS, find_unusual
 
@@ -59,3 +62,25 @@ def get_unusual(
     if len(earlier_months) < MIN_MONTHS:
         return {"enough_months": False, "categories": []}
     return {"enough_months": True, "categories": find_unusual(payments, month, earlier_months)}
+
+
+@router.get("/forecast", response_model=ForecastResponse)
+def get_forecast(user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    month = datetime.now(INDIA).strftime("%Y-%m")
+
+    totals = defaultdict(Decimal)
+    for payment in get_payments(db, user):
+        totals[payment.transaction_date.strftime("%Y-%m")] += payment.amount
+
+    # Up to 12 finished months. This month is not finished, so it is not used
+    first_month = min(totals, default=month)
+    finished = [name for name in get_last_months(month, 13)[:-1] if name >= first_month]
+    amounts = [totals[name] for name in finished]
+
+    return {
+        "month": month,
+        "spent": totals[month],
+        # The last 5 finished months, for the chart
+        "history": [{"month": name, "amount": totals[name]} for name in finished[-5:]],
+        "forecast": create_forecast(amounts) if len(amounts) >= FORECAST_MONTHS else None,
+    }

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { getSubscriptions, type SubscriptionsData } from '../api'
+import Forecast from '../components/Forecast'
 import Sidebar from '../components/Sidebar'
 import SubscriptionCard from '../components/SubscriptionCard'
 import UnusualSpending from '../components/UnusualSpending'
@@ -117,6 +118,7 @@ function Insights() {
           )}
 
           <UnusualSpending onError={showError} />
+          <Forecast onError={showError} />
         </div>
       </main>
     </div>

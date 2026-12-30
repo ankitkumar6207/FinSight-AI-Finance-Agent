@@ -3,6 +3,8 @@ from decimal import Decimal
 
 from pydantic import BaseModel
 
+from app.dashboard.schemas import MonthTotal
+
 
 class PastPayment(BaseModel):
     date: date
@@ -35,3 +37,22 @@ class UnusualCategory(BaseModel):
 class UnusualResponse(BaseModel):
     enough_months: bool
     categories: list[UnusualCategory]
+
+class MethodError(BaseModel):
+    name: str
+    error: Decimal
+
+
+class ForecastDetails(BaseModel):
+    expected: Decimal
+    low: Decimal
+    high: Decimal
+    best_method: str
+    methods: list[MethodError]
+
+
+class ForecastResponse(BaseModel):
+    month: str
+    spent: Decimal
+    history: list[MonthTotal]
+    forecast: ForecastDetails | None
