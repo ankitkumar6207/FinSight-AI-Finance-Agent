@@ -2,7 +2,6 @@ import requests
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
-
 from app.auth.dependencies import get_current_user
 from app.core.encryption import decrypt, encrypt
 from app.db.models import GmailAccount, User
@@ -14,7 +13,6 @@ from app.gmail.google import (
     get_gmail_address,
     get_tokens,
     read_state,
-    get_access_token,
 )
 from app.gmail.schemas import (
     ConnectRequest,
@@ -24,8 +22,7 @@ from app.gmail.schemas import (
     MonthsUpdate,
     SyncResult,
 )
-from cryptography.fernet import InvalidToken
-from app.gmail.sync import sync_emails
+from app.gmail.sync import AlreadySyncing, ReconnectNeeded, sync_account
 
 router = APIRouter(prefix="/gmail", tags=["gmail"])
 
@@ -47,6 +44,7 @@ def create_status(account):
         "gmail_address": account.gmail_address,
         "months": account.months,
         "last_synced_at": account.last_synced_at,
+        "needs_reconnect": account.needs_reconnect,
     }
 
 
@@ -95,6 +93,7 @@ def connect(
     account.gmail_address = gmail_address
     account.encrypted_token = encrypt(tokens["refresh_token"])
     account.months = months
+    account.needs_reconnect = False
     db.commit()
 
     return create_status(account)
@@ -125,20 +124,17 @@ def disconnect(user: User = Depends(get_current_user), db: Session = Depends(get
     db.delete(account)
     db.commit()
 
+
 @router.post("/sync", response_model=SyncResult)
 def sync(user: User = Depends(get_current_user), db: Session = Depends(get_db)):
     account = get_account_or_404(db, user)
 
     try:
-        access_token = get_access_token(decrypt(account.encrypted_token))
-    except (InvalidToken, requests.HTTPError) as error:
-        print(f"Google error: {type(error).__name__}")
-        raise HTTPException(status_code=400, detail="Please disconnect and connect Gmail again")
-    except requests.RequestException:
-        raise HTTPException(status_code=400, detail="Can't reach Google. Please try again.")
-
-    try:
-        return sync_emails(db, account, access_token)
+        return sync_account(db, account)
+    except AlreadySyncing:
+        raise HTTPException(status_code=409, detail="FinSight is already reading your emails. Please wait.")
+    except ReconnectNeeded:
+        raise HTTPException(status_code=400, detail="Please connect Gmail again")
     except requests.RequestException as error:
         # Emails read so far are already saved
         print(f"Gmail error: {type(error).__name__}")

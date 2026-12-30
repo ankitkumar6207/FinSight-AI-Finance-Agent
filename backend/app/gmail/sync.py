@@ -1,7 +1,13 @@
 import hashlib
 from datetime import datetime, timedelta, timezone
 
+import requests
+from cryptography.fernet import InvalidToken
+
+from app.core.encryption import decrypt
 from app.db.models import Email, Transaction
+from app.gmail.google import get_access_token
+from app.gmail.lock import finish_sync, start_sync
 from app.gmail.messages import find_message_ids, get_message, read_message
 from app.transactions.duplicates import add_missing_details, find_duplicate
 from app.transactions.reader import read_email
@@ -15,6 +21,14 @@ SEARCH = (
     '(debited OR credited OR refund OR refunded OR spent OR "payment successful" '
     'OR "payment received" OR "you paid" OR "paid to" OR "transaction alert" OR "amount paid")'
 )
+
+
+class AlreadySyncing(Exception):
+    pass
+
+
+class ReconnectNeeded(Exception):
+    pass
 
 
 def create_query(months):
@@ -101,3 +115,31 @@ def sync_emails(db, account, access_token):
         "needs_review": needs_review,
         "remaining": len(new_ids) - read,
     }
+
+
+def open_gmail(db, account):
+    try:
+        return get_access_token(decrypt(account.encrypted_token))
+    except InvalidToken:
+        pass
+    except requests.HTTPError as error:
+        # 400 and 401 mean Google ended our access. Other errors are only temporary
+        if error.response.status_code not in [400, 401]:
+            raise
+
+    account.needs_reconnect = True
+    db.commit()
+    raise ReconnectNeeded
+
+
+def sync_account(db, account):
+    # Used by both the Sync now button and the worker
+    user_id = account.user_id
+    if not start_sync(user_id):
+        raise AlreadySyncing
+
+    try:
+        return sync_emails(db, account, open_gmail(db, account))
+    finally:
+        # Runs even after an error, so the user can sync again
+        finish_sync(user_id)
