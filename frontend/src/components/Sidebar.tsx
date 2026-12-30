@@ -3,9 +3,10 @@ import { NavLink, useNavigate } from 'react-router'
 const pages = [
   { name: 'Overview', path: '/dashboard' },
   { name: 'Transactions', path: '/transactions' },
+  { name: 'Insights', path: '/insights' },
   { name: 'Settings', path: '/settings' },
 ]
-const comingSoon = ['AI Investigator', 'Subscriptions', 'Documents']
+const comingSoon = ['AI Investigator', 'Documents']
 
 
 function Sidebar() {

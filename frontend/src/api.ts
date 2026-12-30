@@ -119,6 +119,24 @@ export function getDashboard(month: string): Promise<DashboardData> {
   return sendRequest(`/api/dashboard?month=${month}`, { headers: getHeaders() })
 }
 
+export type Subscription = {
+  merchant: string
+  amount: string
+  last_date: string
+  next_date: string
+  days_left: number
+  active: boolean
+  payments: { date: string; amount: string }[]
+}
+
+export type SubscriptionsData = {
+  monthly_total: string
+  subscriptions: Subscription[]
+}
+
+export function getSubscriptions(): Promise<SubscriptionsData> {
+  return sendRequest('/api/insights/subscriptions', { headers: getHeaders() })
+}
 
 export type GmailStatus = {
   connected: boolean

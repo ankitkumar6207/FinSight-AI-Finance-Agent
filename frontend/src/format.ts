@@ -21,3 +21,14 @@ export function formatDate(date: string | null) {
   if (!date) return '–'
   return new Date(date).toLocaleDateString('en-IN', { dateStyle: 'medium', timeZone: 'UTC' })
 }
+
+export function describeDays(days: number) {
+  if (days === 0) return 'Today'
+  if (days === 1) return 'Tomorrow'
+  if (days < 0) return `Expected ${formatDays(-days)} ago`
+  return `In ${formatDays(days)}`
+}
+
+function formatDays(days: number) {
+  return days === 1 ? '1 day' : `${days} days`
+}
