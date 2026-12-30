@@ -106,6 +106,20 @@ export function deleteTransaction(id: number) {
   return sendRequest(`/api/transactions/${id}`, { method: 'DELETE', headers: getHeaders() })
 }
 
+export type DashboardData = {
+  spent: string
+  refunds: string
+  needs_review: number
+  categories: { category: string; amount: string }[]
+  months: { month: string; amount: string }[]
+  recent: Transaction[]
+}
+
+export function getDashboard(month: string): Promise<DashboardData> {
+  return sendRequest(`/api/dashboard?month=${month}`, { headers: getHeaders() })
+}
+
+
 export type GmailStatus = {
   connected: boolean
   gmail_address: string | null

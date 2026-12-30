@@ -1,12 +1,6 @@
 import { useState } from 'react'
 import { deleteTransaction, updateTransaction, type Transaction } from '../api'
-
-const categories = ['Food', 'Shopping', 'Travel', 'Subscription', 'Bills', 'Health', 'Other']
-const typeNames: Record<string, string> = {
-  transaction: 'Payment',
-  refund: 'Refund',
-  card_bill: 'Card bill',
-}
+import { categories, typeNames } from '../options'
 const inputStyle = 'w-full min-w-32 rounded border border-slate-400 px-2 py-1'
 
 function formatDate(date: string | null) {
