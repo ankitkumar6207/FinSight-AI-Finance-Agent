@@ -22,3 +22,16 @@ class Subscription(BaseModel):
 class SubscriptionsResponse(BaseModel):
     monthly_total: Decimal
     subscriptions: list[Subscription]
+
+
+class UnusualCategory(BaseModel):
+    category: str
+    spent: Decimal
+    usual: Decimal
+    biggest_merchant: str | None
+    biggest_amount: Decimal
+
+
+class UnusualResponse(BaseModel):
+    enough_months: bool
+    categories: list[UnusualCategory]

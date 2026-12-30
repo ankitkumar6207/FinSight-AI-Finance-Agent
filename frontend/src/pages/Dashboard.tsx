@@ -4,24 +4,9 @@ import { getDashboard, getProfile, type DashboardData } from '../api'
 import MonthlyChart from '../components/MonthlyChart'
 import Sidebar from '../components/Sidebar'
 import { formatDate, formatMoney, formatMonth } from '../format'
+import { getLastDay, getLastMonths } from '../months'
 
-function getLastMonths(count: number) {
-  const today = new Date()
-  const months = []
 
-  for (let i = 0; i < count; i++) {
-    const date = new Date(today.getFullYear(), today.getMonth() - i, 1)
-    const number = String(date.getMonth() + 1).padStart(2, '0')
-    months.push(`${date.getFullYear()}-${number}`)
-  }
-  return months
-}
-
-// "2026-10" becomes "2026-10-31"
-function getLastDay(month: string) {
-  const [year, number] = month.split('-').map(Number)
-  return `${month}-${new Date(year, number, 0).getDate()}`
-}
 
 const monthOptions = getLastMonths(12)
 const cardStyle = 'rounded-xl bg-white p-5 shadow-sm'

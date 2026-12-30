@@ -138,6 +138,23 @@ export function getSubscriptions(): Promise<SubscriptionsData> {
   return sendRequest('/api/insights/subscriptions', { headers: getHeaders() })
 }
 
+export type UnusualCategory = {
+  category: string
+  spent: string
+  usual: string
+  biggest_merchant: string | null
+  biggest_amount: string
+}
+
+export type UnusualData = {
+  enough_months: boolean
+  categories: UnusualCategory[]
+}
+
+export function getUnusual(month: string): Promise<UnusualData> {
+  return sendRequest(`/api/insights/unusual?month=${month}`, { headers: getHeaders() })
+}
+
 export type GmailStatus = {
   connected: boolean
   gmail_address: string | null

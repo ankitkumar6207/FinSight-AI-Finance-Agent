@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { getSubscriptions, type SubscriptionsData } from '../api'
 import Sidebar from '../components/Sidebar'
 import SubscriptionCard from '../components/SubscriptionCard'
+import UnusualSpending from '../components/UnusualSpending'
 import { describeDays, formatMoney } from '../format'
 
 const cardStyle = 'rounded-xl bg-white p-5 shadow-sm'
@@ -13,17 +14,17 @@ function Insights() {
   const [error, setError] = useState('')
   const navigate = useNavigate()
 
-  useEffect(() => {
-    getSubscriptions()
-      .then(setData)
-      .catch((err) => {
-        if (localStorage.getItem('token')) {
-          setError(err.message)
-        } else {
-          navigate('/login')
-        }
-      })
+  const showError = useCallback((err: Error) => {
+    if (localStorage.getItem('token')) {
+      setError(err.message)
+    } else {
+      navigate('/login')
+    }
   }, [navigate])
+
+  useEffect(() => {
+    getSubscriptions().then(setData).catch(showError)
+  }, [showError])
 
   const all = data?.subscriptions ?? []
   const active = all.filter((item) => item.active)
@@ -114,6 +115,8 @@ function Insights() {
               </ul>
             </>
           )}
+
+          <UnusualSpending onError={showError} />
         </div>
       </main>
     </div>
