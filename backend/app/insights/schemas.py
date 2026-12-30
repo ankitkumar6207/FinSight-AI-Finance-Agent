@@ -1,0 +1,24 @@
+from datetime import date
+from decimal import Decimal
+
+from pydantic import BaseModel
+
+
+class PastPayment(BaseModel):
+    date: date
+    amount: Decimal
+
+
+class Subscription(BaseModel):
+    merchant: str
+    amount: Decimal
+    last_date: date
+    next_date: date
+    days_left: int
+    active: bool
+    payments: list[PastPayment]
+
+
+class SubscriptionsResponse(BaseModel):
+    monthly_total: Decimal
+    subscriptions: list[Subscription]
